@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="theme-color" content="#0a1f0f"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Health is Wealth"/>
+<title>Health is Wealth</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<style>
+/* ══════════════════════════════════════════════════
+   HEALTH IS WEALTH — Professional Design System v4
+   ══════════════════════════════════════════════════ */
+:root{
+  /* Brand */
+  --ink:#0a1812; --ink2:#1c3326; --ink3:#2e5040; --ink4:#467060;
+  --leaf:#5a9e72; --leaf2:#80bb95; --leaf3:#b5d9c3; --leaf4:#dff0e8;
+  --gold:#c8a84a; --gold2:#e8c96e; --gold3:#7a6220; --gold4:#fef5dc;
+  --ruby:#b02020; --ruby2:#fde8e8; --ruby3:#7a0f0f;
+  --sky:#1a4a8a; --sky2:#dbeafe;
+  --sun:#8a5e00; --sun2:#fff3cc;
+  --rose:#8a1a4a; --rose2:#fde8f3;
+  /* Neutrals Light */
+  --bg:#f7f5f0; --bg2:#edeae3; --bg3:#e2ddd4;
+  --sur:#ffffff; --sur2:#fdfcf9;
+  --bd:#d8d2c4; --bd2:#c4bcaa;
+  --tx:#0e160c; --tx2:#2a3826; --tx3:#587060; --tx4:#8a9e90; --tx5:#b4c4bc;
+  /* Shadows */
+  --s1:0 1px 3px rgba(10,31,15,.06),0 1px 2px rgba(10,31,15,.04);
+  --s2:0 4px 16px rgba(10,31,15,.08),0 2px 6px rgba(10,31,15,.05);
+  --s3:0 10px 40px rgba(10,31,15,.12),0 4px 12px rgba(10,31,15,.07);
+  --s4:0 24px 60px rgba(0,0,0,.2),0 8px 20px rgba(0,0,0,.1);
+  /* Motion */
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --fast:.15s; --mid:.25s; --slow:.4s;
+  /* Radius */
+  --r4:4px; --r8:8px; --r12:12px; --r16:16px; --r20:20px; --r24:24px; --r-full:9999px;
+}
+[data-theme=dark]{
+  --bg:#060e08; --bg2:#0c1810; --bg3:#111f14;
+  --sur:#0e1a10; --sur2:#121e14;
+  --bd:#1c3020; --bd2:#284230;
+  --tx:#e8f4ec; --tx2:#b4d4bc; --tx3:#6a9878; --tx4:#3a6048; --tx5:#1e3828;
+  --gold4:#1a1400; --ruby2:#1a0808; --sky2:#08101e; --sun2:#140e00; --rose2:#140008;
+  --leaf4:#0a140c; --leaf3:#1c3424; --s1:0 1px 3px rgba(0,0,0,.3); --s2:0 4px 16px rgba(0,0,0,.4); --s3:0 10px 40px rgba(0,0,0,.5);
+}
+
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+html{height:100%;overflow-x:hidden;font-size:16px;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;line-height:1.5;}
+h1,h2,h3,.serif{font-family:'DM Serif Display',Georgia,serif;}
+button,input,select,textarea{font-family:'Inter',system-ui,sans-serif;font-size:inherit;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--leaf3);border-radius:2px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* ── LAYOUT ── */
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 20px;}
+.pg{display:none;animation:pgIn .22s var(--ease);}.pg.on{display:block;}
+@keyframes pgIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.flex{display:flex;align-items:center;}
+.flex-col{display:flex;flex-direction:column;}
+.gap4{gap:4px;}.gap6{gap:6px;}.gap8{gap:8px;}.gap10{gap:10px;}.gap12{gap:12px;}
+.justify-between{justify-content:space-between;}
+.text-center{text-align:center;}
+.hidden{display:none!important;}
+
+/* ── TYPOGRAPHY ── */
+.h1{font-size:2rem;font-weight:400;letter-spacing:-.5px;}
+.h2{font-size:1.5rem;font-weight:400;}
+.h3{font-size:1.1rem;font-weight:400;}
+.label{font-size:.65rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx4);}
+.caption{font-size:.75rem;color:var(--tx4);}
+.body-sm{font-size:.875rem;color:var(--tx3);line-height:1.6;}
+
+/* ── SPACING ── */
+.mt4{margin-top:4px;}.mt8{margin-top:8px;}.mt12{margin-top:12px;}.mt16{margin-top:16px;}.mt20{margin-top:20px;}
+.mb8{margin-bottom:8px;}.mb12{margin-bottom:12px;}.mb16{margin-bottom:16px;}
+
+/* ── CARDS ── */
+.card{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r16);padding:18px;box-shadow:var(--s1);margin-bottom:12px;}
+.card-sm{padding:14px;}
+.card-hd{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--tx);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.card-hd::before{content:'';width:3px;height:16px;background:linear-gradient(180deg,var(--gold),var(--leaf));border-radius:2px;flex-shrink:0;}
+.section-label{display:flex;align-items:center;gap:10px;margin:20px 0 10px;}
+.section-label span{font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tx4);white-space:nowrap;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--bd);}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border:none;border-radius:var(--r12);cursor:pointer;font-weight:600;font-size:.875rem;transition:all var(--fast) var(--ease);white-space:nowrap;letter-spacing:.1px;}
+.btn:active{transform:scale(.97);}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;}
+.btn-primary{background:var(--ink);color:var(--gold2);}
+.btn-primary:hover{background:var(--ink2);}
+.btn-gold{background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2));color:var(--ink);font-weight:700;box-shadow:0 4px 16px rgba(200,168,74,.3);}
+.btn-gold:hover{filter:brightness(1.06);box-shadow:0 6px 22px rgba(200,168,74,.42);}
+.btn-ghost{background:transparent;border:1.5px solid var(--bd);color:var(--tx2);}
+.btn-ghost:hover{border-color:var(--bd2);background:var(--bg2);}
+.btn-danger{background:#c0392b;color:#fff;}
+.btn-success{background:#1a6632;color:#fff;}
+.btn-full{width:100%;display:flex;}
+.btn-sm{padding:7px 14px;font-size:.8rem;border-radius:var(--r8);}
+
+/* ── INPUTS ── */
+.field{margin-bottom:12px;}
+.field-label{font-size:.75rem;font-weight:600;color:var(--tx3);margin-bottom:5px;display:block;}
+.inp{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:var(--r12);font-size:.9rem;outline:none;background:var(--bg);color:var(--tx);transition:border-color var(--fast),box-shadow var(--fast);font-family:inherit;}
+.inp:focus{border-color:var(--ink3);background:var(--sur);box-shadow:0 0 0 3px rgba(46,80,64,.1);}
+.inp::placeholder{color:var(--tx5);}
+.inp-dark{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff;}
+.inp-dark:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,168,74,.12);}
+.inp-dark::placeholder{color:rgba(255,255,255,.32);}
+.inp-sm{padding:9px 12px;font-size:.84rem;border-radius:var(--r8);}
+select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238a9e90' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;}
+
+/* ── BADGES / PILLS ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r-full);font-size:.68rem;font-weight:600;letter-spacing:.3px;}
+.badge-green{background:var(--leaf4);color:#1a5e36;border:1px solid rgba(90,158,114,.2);}
+.badge-gold{background:var(--gold4);color:var(--gold3);border:1px solid rgba(200,168,74,.25);}
+.badge-red{background:var(--ruby2);color:var(--ruby3);border:1px solid rgba(176,32,32,.2);}
+.badge-blue{background:var(--sky2);color:var(--sky);border:1px solid rgba(26,74,138,.18);}
+.badge-amber{background:var(--sun2);color:var(--sun);border:1px solid rgba(138,94,0,.2);}
+.badge-gray{background:var(--bg2);color:var(--tx3);border:1px solid var(--bd);}
+
+/* ── ALERTS ── */
+.alert{border-radius:var(--r12);padding:12px 14px;display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:.84rem;line-height:1.55;}
+.alert-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem;}
+.alert-green{background:var(--leaf4);border:1px solid rgba(90,158,114,.2);color:#1a4e2a;}
+.alert-gold{background:var(--gold4);border:1px solid rgba(200,168,74,.2);color:var(--gold3);}
+.alert-red{background:var(--ruby2);border:1px solid rgba(176,32,32,.15);color:var(--ruby3);}
+.alert-blue{background:var(--sky2);border:1px solid rgba(26,74,138,.15);color:var(--sky);}
+[data-theme=dark] .alert-green{background:var(--leaf4);color:var(--leaf2);}
+[data-theme=dark] .alert-gold{background:var(--gold4);color:var(--gold2);}
+[data-theme=dark] .alert-blue{background:var(--sky2);color:#90b8ff;}
+
+/* ══ SPLASH ══ */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#050d07 0%,#0a1f0f 50%,#040b06 100%);transition:opacity .9s,visibility .9s;}
+#splash.gone{opacity:0;visibility:hidden;pointer-events:none;}
+.splash-orb{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(90,158,114,.15),transparent);border:1.5px solid rgba(200,168,74,.2);display:flex;align-items:center;justify-content:center;font-size:2.8rem;margin-bottom:24px;animation:orbPulse 2.5s ease infinite;}
+@keyframes orbPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,168,74,.35);}50%{box-shadow:0 0 0 24px rgba(200,168,74,0);}}
+.splash-title{font-family:'DM Serif Display',serif;font-size:2.2rem;color:#fff;letter-spacing:.5px;}
+.splash-title em{color:#e8c96e;font-style:normal;}
+.splash-sub{font-size:.68rem;color:rgba(255,255,255,.28);letter-spacing:4px;text-transform:uppercase;margin-top:6px;}
+.splash-bar{width:200px;height:2px;background:rgba(255,255,255,.06);border-radius:1px;margin-top:32px;overflow:hidden;}
+.splash-prog{height:100%;background:linear-gradient(90deg,transparent,#e8c96e,transparent);animation:splashProg 3s ease forwards;}
+@keyframes splashProg{from{transform:translateX(-100%);}to{transform:translateX(100%);}}
+
+/* ══ AUTH ══ */
+#authScreen{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(165deg,#060e08 0%,#0d2018 55%,#050c07 100%);padding:24px 20px;position:relative;overflow:hidden;}
+#authScreen::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(200,168,74,.04),transparent);top:-150px;right:-150px;pointer-events:none;}
+.auth-wrap{width:100%;max-width:400px;position:relative;z-index:1;}
+.auth-brand{text-align:center;margin-bottom:30px;}
+.auth-brand-icon{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(200,168,74,.2);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 14px;animation:float 3.5s ease infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.auth-brand h1{font-family:'DM Serif Display',serif;font-size:2rem;color:#fff;}
+.auth-brand h1 em{color:#e8c96e;font-style:normal;}
+.auth-brand p{font-size:.7rem;color:rgba(255,255,255,.28);letter-spacing:3px;text-transform:uppercase;margin-top:5px;}
+.auth-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px 22px;backdrop-filter:blur(20px);box-shadow:0 24px 64px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);}
+.auth-tabs{display:flex;background:rgba(0,0,0,.25);border-radius:10px;padding:3px;margin-bottom:22px;}
+.auth-tab{flex:1;padding:10px;border:none;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600;letter-spacing:.3px;transition:all var(--fast);background:transparent;color:rgba(255,255,255,.38);}
+.auth-tab.on{background:var(--ink2);color:#e8c96e;box-shadow:var(--s1);}
+.auth-err{color:#ff7a7a;font-size:.76rem;text-align:center;min-height:18px;margin-top:6px;}
+.auth-ok{color:#7aefac;font-size:.76rem;text-align:center;margin-top:6px;}
+.auth-link{text-align:right;margin-bottom:10px;}
+.auth-link button{background:none;border:none;color:rgba(255,255,255,.32);font-size:.74rem;cursor:pointer;transition:color var(--fast);}
+.auth-link button:hover{color:#e8c96e;}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:rgba(255,255,255,.18);font-size:.72rem;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08);}
+
+/* ══ APP SHELL ══ */
+#app{display:none;min-height:100vh;padding-bottom:74px;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--ink);position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;box-shadow:0 1px 0 rgba(255,255,255,.06),0 4px 20px rgba(0,0,0,.3);}
+.topbar-brand{display:flex;align-items:center;gap:9px;cursor:pointer;}
+.topbar-logo{width:32px;height:32px;border-radius:50%;background:rgba(200,168,74,.12);border:1px solid rgba(200,168,74,.25);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.topbar-name{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff;letter-spacing:.3px;}
+.topbar-name em{color:#e8c96e;font-style:normal;}
+.topbar-actions{display:flex;align-items:center;gap:6px;}
+.topbar-chip{background:rgba(200,168,74,.12);border:1px solid rgba(200,168,74,.25);color:#e8c96e;padding:5px 11px;border-radius:var(--r-full);font-size:.72rem;font-weight:600;cursor:pointer;transition:background var(--fast);}
+.topbar-chip:hover{background:rgba(200,168,74,.2);}
+.topbar-icon{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);padding:6px 10px;border-radius:var(--r8);cursor:pointer;font-size:.82rem;transition:all var(--fast);}
+.topbar-icon:hover{background:rgba(255,255,255,.1);color:#fff;}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:500;background:var(--sur);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 24px rgba(0,0,0,.08);}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 3px;background:none;border:none;cursor:pointer;transition:all var(--fast);min-width:0;}
+.bnav-btn.on{color:var(--ink);}
+.bnav-btn:not(.on){color:var(--tx4);}
+.bnav-icon{font-size:1.15rem;line-height:1;transition:transform var(--fast);}
+.bnav-label{font-size:.52rem;font-weight:600;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56px;}
+.bnav-btn.on .bnav-icon{transform:translateY(-2px);}
+
+/* ── HERO BANNER ── */
+.hero{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 60%,var(--ink3) 100%);border-radius:var(--r20);padding:22px 18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(200,168,74,.1),transparent);}
+.hero::after{content:'';position:absolute;left:-40px;bottom:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(90,158,114,.08),transparent);}
+.hero-greeting{color:rgba(255,255,255,.45);font-size:.75rem;font-weight:500;margin-bottom:3px;}
+.hero-name{color:#fff;font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:16px;}
+.hero-name em{color:#e8c96e;font-style:normal;}
+.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.hero-stat{background:rgba(255,255,255,.07);backdrop-filter:blur(4px);border-radius:var(--r12);padding:10px;text-align:center;border:1px solid rgba(255,255,255,.05);}
+.hero-stat-val{font-family:'DM Serif Display',serif;font-size:1.25rem;color:#e8c96e;}
+.hero-stat-label{font-size:.58rem;color:rgba(255,255,255,.38);margin-top:2px;font-weight:500;letter-spacing:.3px;}
+
+/* ── STAT CARDS ── */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;}
+.stat-card{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r16);padding:14px;box-shadow:var(--s1);position:relative;overflow:hidden;}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;border-radius:2px 2px 0 0;}
+.sc-walk::after{background:linear-gradient(90deg,var(--gold3),var(--gold));}
+.sc-earn::after{background:linear-gradient(90deg,#1a6632,#5a9e72);}
+.sc-refs::after{background:linear-gradient(90deg,#5a1d8a,#9b59b6);}
+.sc-streak::after{background:linear-gradient(90deg,var(--ink),var(--ink3));}
+.stat-val{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--tx);line-height:1.1;}
+.stat-label{font-size:.64rem;font-weight:600;color:var(--tx4);margin-top:3px;letter-spacing:.5px;text-transform:uppercase;}
+.stat-sub{font-size:.72rem;color:var(--tx3);margin-top:5px;}
+.mini-bar{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-top:8px;}
+.mini-bar-fill{height:100%;border-radius:2px;transition:width .6s var(--ease);}
+.mb-walk{background:linear-gradient(90deg,var(--gold3),var(--gold2));}
+.mb-refs{background:linear-gradient(90deg,#5a1d8a,#9b59b6);}
+
+/* ── SCORE RING ── */
+.score-section{display:flex;align-items:center;justify-content:center;gap:22px;padding:14px 0;}
+.score-ring-wrap{position:relative;width:96px;height:96px;flex-shrink:0;}
+.score-ring-wrap svg{transform:rotate(-90deg);}
+.score-ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-number{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1;color:var(--tx);}
+.score-max{font-size:.6rem;color:var(--tx4);font-weight:500;}
+.score-metrics{display:flex;flex-direction:column;gap:8px;}
+.score-metric{display:flex;align-items:center;gap:8px;font-size:.82rem;}
+.score-metric-icon{font-size:.95rem;width:20px;text-align:center;}
+.score-metric-val{font-weight:600;color:var(--tx2);margin-left:auto;}
+
+/* ── GPS TRACKER ── */
+.gps-hero{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 70%,#1a4a2c 100%);border-radius:var(--r20);padding:20px;margin-bottom:14px;position:relative;overflow:hidden;}
+.gps-hero::before{content:'';position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(200,168,74,.06);}
+.gps-status-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.gps-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.gps-dot-off{background:#4a6a54;animation:none;}
+.gps-dot-on{background:#4ade80;animation:gpsBlink 1.4s ease infinite;}
+.gps-dot-pause{background:#e8c96e;animation:gpsBlink .8s ease infinite;}
+@keyframes gpsBlink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.gps-status-text{font-size:.84rem;color:rgba(255,255,255,.75);font-weight:500;}
+.gps-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.gps-metric{background:rgba(255,255,255,.07);border-radius:var(--r12);padding:10px;text-align:center;border:1px solid rgba(255,255,255,.05);}
+.gps-metric-val{font-family:'DM Serif Display',serif;font-size:1.35rem;color:#e8c96e;}
+.gps-metric-label{font-size:.58rem;color:rgba(255,255,255,.38);margin-top:2px;font-weight:500;}
+.gps-bar-track{background:rgba(255,255,255,.08);border-radius:var(--r-full);height:6px;overflow:hidden;margin-bottom:5px;}
+.gps-bar-fill{height:100%;border-radius:var(--r-full);background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s var(--ease);}
+.gps-limit-text{font-size:.68rem;color:rgba(255,255,255,.28);text-align:right;margin-bottom:12px;}
+.gps-buttons{display:flex;gap:8px;}
+.gps-btn{flex:1;padding:12px;border:none;border-radius:var(--r12);cursor:pointer;font-size:.84rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;transition:all var(--fast);}
+.gps-btn:active{transform:scale(.97);}
+.gps-start{background:linear-gradient(135deg,#14692e,#1ea84a);color:#fff;box-shadow:0 4px 14px rgba(30,168,74,.3);}
+.gps-stop{background:linear-gradient(135deg,#8b1515,#d94040);color:#fff;}
+.gps-pause-btn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.16);}
+.gps-note{background:rgba(200,168,74,.08);border:1px solid rgba(200,168,74,.18);border-radius:var(--r12);padding:9px 13px;margin-top:12px;font-size:.72rem;color:#e8c96e;text-align:center;line-height:1.55;}
+.gps-locked-card{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r20);padding:28px 20px;text-align:center;margin-bottom:14px;box-shadow:var(--s1);}
+.lock-icon{width:64px;height:64px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 14px;}
+
+/* ── KM CAP INFO ── */
+.km-cap-card{background:linear-gradient(135deg,rgba(200,168,74,.08),rgba(200,168,74,.04));border:1px solid rgba(200,168,74,.2);border-radius:var(--r16);padding:14px;margin-bottom:14px;}
+.km-cap-row{display:flex;align-items:center;gap:10px;}
+.km-cap-icon{font-size:1.4rem;flex-shrink:0;}
+.km-cap-title{font-size:.86rem;font-weight:600;color:var(--tx2);margin-bottom:2px;}
+.km-cap-desc{font-size:.75rem;color:var(--tx3);line-height:1.5;}
+.km-cap-progress{margin-top:12px;}
+.km-cap-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--tx4);margin-bottom:5px;font-weight:500;}
+.km-cap-bar{height:8px;background:var(--bg3);border-radius:var(--r-full);overflow:hidden;}
+.km-cap-fill{height:100%;border-radius:var(--r-full);background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .6s var(--ease);}
+
+/* ── PRIZES ── */
+.prize-card{border-radius:var(--r20);padding:20px;margin-bottom:10px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;}
+.prize-1{background:linear-gradient(135deg,#1a1200 0%,#2a1f00 60%,#1e1800 100%);border:1px solid rgba(200,168,74,.3);}
+.prize-2{background:linear-gradient(135deg,#0e0e10 0%,#1a1a20 60%,#101014 100%);border:1px solid rgba(180,180,190,.25);}
+.prize-3{background:linear-gradient(135deg,#120a00 0%,#1e1000 60%,#150c00 100%);border:1px solid rgba(180,100,40,.3);}
+.prize-left{}
+.prize-rank{font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.prize-rank-1{color:#e8c96e;}
+.prize-rank-2{color:#c0c4c8;}
+.prize-rank-3{color:#c88048;}
+.prize-name{font-family:'DM Serif Display',serif;font-size:1.5rem;color:#fff;}
+.prize-name em{font-style:normal;}
+.prize-name-1 em{color:#e8c96e;}
+.prize-name-2 em{color:#c0c4c8;}
+.prize-name-3 em{color:#c88048;}
+.prize-desc{font-size:.74rem;color:rgba(255,255,255,.38);margin-top:3px;}
+.prize-icon{font-size:2.8rem;flex-shrink:0;margin-left:12px;}
+
+/* ── REFERRAL ── */
+.ref-hero{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 70%,#1a4428 100%);border-radius:var(--r20);padding:20px;margin-bottom:14px;position:relative;overflow:hidden;}
+.ref-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(200,168,74,.06);}
+.ref-label{font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:6px;}
+.ref-code-display{font-family:'DM Serif Display',serif;font-size:1.9rem;color:#e8c96e;letter-spacing:4px;}
+.ref-url{font-size:.7rem;color:rgba(255,255,255,.3);margin-top:3px;word-break:break-all;}
+.ref-share-btns{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap;}
+.ref-share-btn{flex:1;min-width:80px;padding:9px 12px;border:none;border-radius:var(--r10,10px);cursor:pointer;font-size:.76rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;transition:all var(--fast);}
+.rsb-copy{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.15);}
+.rsb-wa{background:#25d366;color:#fff;}
+.rsb-tg{background:#0088cc;color:#fff;}
+
+/* ── LEADERBOARD ── */
+.leader-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);}
+.leader-item:last-child{border-bottom:none;}
+.leader-rank-badge{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0;font-weight:700;}
+.lrb-1{background:linear-gradient(135deg,#c8a84a,#e8c96e);color:#1a1200;}
+.lrb-2{background:linear-gradient(135deg,#9a9ea8,#b4b8c2);color:#1a1a20;}
+.lrb-3{background:linear-gradient(135deg,#b46030,#c88048);color:#1a0e00;}
+.lrb-n{background:var(--bg2);color:var(--tx3);}
+.leader-info{flex:1;}
+.leader-name{font-size:.88rem;font-weight:600;color:var(--tx2);}
+.leader-refs{font-size:.74rem;color:var(--tx4);margin-top:2px;}
+.leader-count{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--leaf);font-weight:400;}
+.leader-prize{font-size:.68rem;color:var(--tx4);text-align:right;}
+
+/* ── REF LIST ITEM ── */
+.ref-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);}
+.ref-item:last-child{border-bottom:none;}
+.ref-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--ink),var(--ink3));display:flex;align-items:center;justify-content:center;color:#e8c96e;font-weight:700;font-size:.84rem;flex-shrink:0;}
+.ref-name{font-size:.86rem;font-weight:600;color:var(--tx2);}
+.ref-date{font-size:.72rem;color:var(--tx4);margin-top:2px;}
+
+/* ── HOW IT WORKS ── */
+.step{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--bd);}
+.step:last-child{border-bottom:none;}
+.step-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold3),var(--gold));color:var(--ink);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-title{font-size:.88rem;font-weight:600;color:var(--tx2);margin-bottom:3px;}
+.step-desc{font-size:.78rem;color:var(--tx3);line-height:1.55;}
+
+/* ── WALLET ── */
+.wallet-hero{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 60%,#1c4a2c 100%);border-radius:var(--r20);padding:26px 20px;text-align:center;margin-bottom:16px;}
+.wallet-label{color:rgba(255,255,255,.4);font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;}
+.wallet-amount{font-family:'DM Serif Display',serif;font-size:2.8rem;color:#fff;margin:8px 0 4px;}
+.wallet-amount em{color:#e8c96e;font-style:normal;}
+.wallet-sub{font-size:.74rem;color:rgba(255,255,255,.28);}
+.wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;}
+.wallet-action-btn{padding:12px;border:none;border-radius:var(--r12);cursor:pointer;font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;transition:all var(--fast);}
+.wab-primary{background:rgba(200,168,74,.15);color:#e8c96e;border:1px solid rgba(200,168,74,.28);}
+.wab-secondary{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.14);}
+
+/* ── TXN ── */
+.txn{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--bd);}
+.txn:last-child{border-bottom:none;}
+.txn-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.txn-icon-in{background:var(--leaf4);}
+.txn-icon-out{background:var(--ruby2);}
+.txn-icon-pend{background:var(--sun2);}
+.txn-info{flex:1;}
+.txn-title{font-size:.84rem;font-weight:600;color:var(--tx2);}
+.txn-status{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.txn-status-ok{color:var(--leaf);}
+.txn-status-pend{color:var(--sun);}
+.txn-status-rej{color:var(--ruby);}
+.txn-amt-in{color:var(--leaf);font-weight:700;font-size:.92rem;}
+.txn-amt-out{color:var(--ruby);font-weight:700;font-size:.92rem;}
+
+/* ── PAY SHEET ── */
+.upi-id-display{background:var(--ink);color:#e8c96e;padding:11px 16px;border-radius:var(--r12);font-size:1rem;font-weight:700;letter-spacing:.8px;text-align:center;margin:8px 0;font-family:'DM Serif Display',serif;}
+.upi-step{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r12);padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;}
+.upi-step-num{width:24px;height:24px;background:var(--ink);color:#e8c96e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:1px;}
+.upi-app-btn{width:100%;padding:14px;border:none;border-radius:var(--r12);cursor:pointer;font-size:.88rem;font-weight:600;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all var(--fast);}
+.upi-app-btn:active{transform:scale(.98);}
+.upi-app-btn:hover{filter:brightness(1.08);}
+.uab-gpay{background:linear-gradient(135deg,#3a75e0,#2558c4);color:#fff;}
+.uab-phone{background:linear-gradient(135deg,#6a1fdc,#4e14a8);color:#fff;}
+.uab-bhim{background:linear-gradient(135deg,#0055aa,#003d80);color:#fff;}
+.uab-other{background:var(--ink);color:#e8c96e;}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity var(--mid),visibility var(--mid);}
+.modal-overlay.on{opacity:1;visibility:visible;}
+.modal{background:var(--sur);border-radius:var(--r24);padding:34px 24px;width:100%;max-width:360px;text-align:center;box-shadow:var(--s4);animation:modalPop .35s var(--spring) both;}
+@keyframes modalPop{from{opacity:0;transform:scale(.84);}to{opacity:1;transform:none;}}
+.modal-ring{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--ink),var(--ink3));display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 18px;box-shadow:0 0 0 8px rgba(10,31,15,.08),0 0 0 16px rgba(10,31,15,.04);}
+
+/* ── WELLNESS ── */
+.med-ring{width:118px;height:118px;border-radius:50%;border:4px solid var(--leaf3);margin:12px auto;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,var(--leaf4),var(--bg));font-size:2rem;}
+.med-ring.active{border-color:var(--ink);animation:medPulse 4s ease infinite;}
+@keyframes medPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+.med-time{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--ink);letter-spacing:2px;text-align:center;}
+.breath-orb{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:600;color:#fff;transition:all 4s ease;background:radial-gradient(circle,var(--ink),var(--ink2));}
+.breath-inhale{transform:scale(1.4);background:radial-gradient(circle,var(--ink3),var(--ink));}
+.breath-hold{transform:scale(1.4);background:radial-gradient(circle,var(--gold),var(--gold3));}
+.breath-exhale{transform:scale(1);background:radial-gradient(circle,var(--ink),#040a05);}
+.routine-item{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg2);border-radius:var(--r12);margin-bottom:7px;border-left:3px solid transparent;}
+.ri-time{font-family:'DM Serif Display',serif;font-size:.88rem;color:var(--ink);min-width:52px;}
+.ri-icon{font-size:1.05rem;flex-shrink:0;}
+.ri-text{font-size:.82rem;color:var(--tx2);flex:1;}
+.ri-done{opacity:.44;text-decoration:line-through;}
+.ri-now{border-left-color:var(--gold);background:var(--gold4);}
+.fa-card{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r12);margin-bottom:8px;overflow:hidden;cursor:pointer;}
+.fa-header{padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.fa-icon{width:34px;height:34px;border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.fa-title{font-size:.86rem;font-weight:600;color:var(--tx2);flex:1;}
+.fa-arrow{color:var(--tx4);transition:transform var(--fast);}
+.fa-arrow.open{transform:rotate(180deg);}
+.fa-body{padding:0 14px 12px;font-size:.8rem;color:var(--tx3);line-height:1.65;display:none;}
+.fa-body.open{display:block;}
+.sos-button{width:100%;padding:18px;background:linear-gradient(135deg,var(--ruby3),var(--ruby));color:#fff;border:none;border-radius:var(--r16);font-size:1.08rem;font-weight:700;cursor:pointer;letter-spacing:.3px;animation:sosPulse 1.8s infinite;display:flex;align-items:center;justify-content:center;gap:10px;}
+@keyframes sosPulse{0%,100%{box-shadow:0 4px 20px rgba(176,32,32,.35);}50%{box-shadow:0 4px 36px rgba(176,32,32,.65),0 0 0 10px rgba(176,32,32,.08);}}
+
+/* ── PROFILE ── */
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--ink),var(--ink3));display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin:0 auto 12px;box-shadow:var(--s2);}
+
+/* ══ ADMIN ══ */
+#adminApp{display:none;min-height:100vh;background:var(--bg);}
+.adm-header{background:#0a1812;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:500;box-shadow:0 1px 0 rgba(255,255,255,.04),0 4px 20px rgba(0,0,0,.3);}
+.adm-header-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:#fff;}
+.adm-header-title em{color:#e8c96e;font-style:normal;}
+.adm-login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#050d07,#0a1f0f,#040b06);padding:24px;}
+.adm-login-card{background:#fff;border-radius:var(--r24);padding:36px 28px;width:100%;max-width:380px;box-shadow:0 24px 60px rgba(0,0,0,.35);}
+.adm-login-card h2{font-family:'DM Serif Display',serif;font-size:1.5rem;color:#0a1812;margin-bottom:4px;}
+.adm-login-card p{font-size:.8rem;color:#8a9e90;margin-bottom:24px;}
+.adm-field{margin-bottom:12px;}
+.adm-field label{font-size:.74rem;font-weight:600;color:#587060;display:block;margin-bottom:5px;}
+.adm-inp{width:100%;padding:12px 14px;border:1.5px solid #d8d2c4;border-radius:var(--r12);font-size:.9rem;outline:none;background:#f7f5f0;font-family:'Inter',sans-serif;transition:border-color var(--fast);}
+.adm-inp:focus{border-color:#0a1812;background:#fff;box-shadow:0 0 0 3px rgba(10,31,15,.08);}
+.adm-submit{width:100%;padding:13px;border:none;border-radius:var(--r12);background:linear-gradient(135deg,#7a6220,#c8a84a,#e8c96e);color:#0a1812;font-weight:700;font-size:.9rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all var(--fast);}
+.adm-submit:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(200,168,74,.3);}
+.adm-err{color:#b02020;font-size:.74rem;text-align:center;margin-top:8px;min-height:18px;}
+.adm-back-link{text-align:center;margin-top:16px;}
+.adm-back-link button{background:none;border:none;color:#8a9e90;font-size:.76rem;cursor:pointer;font-family:'Inter',sans-serif;transition:color var(--fast);}
+.adm-back-link button:hover{color:#0a1812;}
+.adm-tabs{background:#fff;border-bottom:1px solid #d8d2c4;display:flex;overflow-x:auto;position:sticky;top:52px;z-index:400;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.adm-tab{padding:13px 18px;border:none;background:transparent;font-size:.8rem;font-weight:600;cursor:pointer;color:#8a9e90;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap;font-family:'Inter',sans-serif;transition:all var(--fast);}
+.adm-tab:hover{color:#0a1812;}
+.adm-tab.on{color:#0a1812;border-bottom-color:#c8a84a;}
+.adm-body{max-width:1200px;margin:0 auto;padding:20px 16px;}
+.adm-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px;}
+.adm-kpi{background:#fff;border:1px solid #d8d2c4;border-radius:var(--r16);padding:18px;text-align:center;box-shadow:0 1px 3px rgba(10,31,15,.06);}
+.adm-kpi-val{font-family:'DM Serif Display',serif;font-size:2rem;color:#0a1812;line-height:1;}
+.adm-kpi-label{font-size:.65rem;font-weight:600;color:#8a9e90;margin-top:4px;text-transform:uppercase;letter-spacing:.5px;}
+.adm-section{background:#fff;border:1px solid #d8d2c4;border-radius:var(--r16);overflow:hidden;margin-bottom:20px;box-shadow:0 1px 3px rgba(10,31,15,.06);}
+.adm-section-header{padding:14px 18px;border-bottom:1px solid #edeae3;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fdfcf9;}
+.adm-section-title{font-size:.9rem;font-weight:700;color:#0a1812;}
+.adm-refresh{background:#0a1812;color:#e8c96e;border:none;padding:7px 14px;border-radius:var(--r8);cursor:pointer;font-size:.76rem;font-weight:600;font-family:'Inter',sans-serif;transition:background var(--fast);}
+.adm-refresh:hover{background:#1c3326;}
+.adm-table{width:100%;border-collapse:collapse;}
+.adm-table th{background:#f7f5f0;padding:10px 14px;font-size:.68rem;font-weight:700;color:#587060;text-align:left;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid #d8d2c4;}
+.adm-table td{padding:11px 14px;border-bottom:1px solid #edeae3;font-size:.82rem;color:#2a3826;vertical-align:middle;}
+.adm-table tr:last-child td{border-bottom:none;}
+.adm-table tr:hover td{background:#faf9f5;}
+.adm-action-row{display:flex;gap:6px;flex-wrap:wrap;}
+.adm-btn-approve{background:#1a6632;color:#fff;border:none;padding:6px 13px;border-radius:var(--r8);cursor:pointer;font-size:.76rem;font-weight:600;font-family:'Inter',sans-serif;transition:background var(--fast);}
+.adm-btn-approve:hover{background:#145228;}
+.adm-btn-reject{background:#b02020;color:#fff;border:none;padding:6px 13px;border-radius:var(--r8);cursor:pointer;font-size:.76rem;font-weight:600;font-family:'Inter',sans-serif;transition:background var(--fast);}
+.adm-btn-reject:hover{background:#8a1818;}
+.adm-empty-row td{text-align:center;padding:32px;color:#8a9e90;font-size:.84rem;}
+.adm-info-panel{padding:18px;font-size:.84rem;color:#587060;line-height:2;background:#fdfcf9;}
+.adm-info-panel p{padding:2px 0;}
+
+/* ── POSTURE / TOAST / MISC ── */
+#postureTimer{position:fixed;bottom:82px;right:13px;z-index:600;background:var(--ink);color:#e8c96e;padding:8px 14px;border-radius:var(--r12);font-size:.74rem;font-weight:600;box-shadow:var(--s2);display:none;animation:slideInRight .3s var(--spring);}
+@keyframes slideInRight{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:none;}}
+#toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(18px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:var(--r-full);font-size:.8rem;font-weight:500;z-index:9000;opacity:0;transition:all var(--mid) var(--ease);pointer-events:none;white-space:nowrap;box-shadow:var(--s3);}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+.mood-grid{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 0;}
+.mood-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--bd);background:var(--bg2);cursor:pointer;font-size:1.45rem;display:flex;align-items:center;justify-content:center;transition:all var(--fast);}
+.mood-btn.on,.mood-btn:hover{border-color:var(--gold);background:var(--gold4);transform:scale(1.12);}
+.empty-state{text-align:center;padding:36px 20px;color:var(--tx4);}
+.empty-state-icon{font-size:2.5rem;margin-bottom:10px;}
+.empty-state-text{font-size:.84rem;}
+</style>
+</head>
+<body>
+
+<!-- ══════ SPLASH ══════ -->
+<div id="splash">
+  <div class="splash-orb">🌿</div>
+  <div class="splash-title">Health is <em>Wealth</em></div>
+  <div class="splash-sub">Walk · Earn · Thrive</div>
+  <div class="splash-bar"><div class="splash-prog"></div></div>
+</div>
+
+<!-- ══════ AUTH ══════ -->
+<div id="authScreen">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <div class="auth-brand-icon">🌿</div>
+      <h1>Health is <em>Wealth</em></h1>
+      <p>Walk Daily · Earn Real Money</p>
+    </div>
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button class="auth-tab on" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Create Account</button>
+      </div>
+      <div id="formLogin">
+        <input class="inp inp-dark" type="email" id="loginEmail" placeholder="Email address" autocomplete="email" inputmode="email" style="margin-bottom:10px"/>
+        <input class="inp inp-dark" type="password" id="loginPass" placeholder="Password" autocomplete="current-password" style="margin-bottom:10px"/>
+        <div class="auth-link"><button onclick="forgotPwd()">Forgot password?</button></div>
+        <button class="btn btn-gold btn-full" id="btnLogin" onclick="doLogin()">Sign In →</button>
+        <div class="auth-err" id="loginErr"></div>
+      </div>
+      <div id="formSignup" class="hidden">
+        <input class="inp inp-dark" type="text" id="sName" placeholder="Full name" autocomplete="name" style="margin-bottom:10px"/>
+        <input class="inp inp-dark" type="email" id="sEmail" placeholder="Email address" autocomplete="email" inputmode="email" style="margin-bottom:10px"/>
+        <input class="inp inp-dark" type="password" id="sPass" placeholder="Password (min 8 chars)" autocomplete="new-password" style="margin-bottom:10px"/>
+        <input class="inp inp-dark" type="text" id="sRef" placeholder="Referral code (optional)" style="margin-bottom:10px;text-transform:uppercase"/>
+        <button class="btn btn-gold btn-full" id="btnSignup" onclick="doSignup()">Create Account →</button>
+        <div class="auth-err" id="signupErr"></div>
+        <div class="auth-ok" id="signupOk"></div>
+      </div>
+      <div class="auth-divider">or</div>
+      <button class="btn btn-ghost btn-full btn-sm" style="color:rgba(255,255,255,.35);border-color:rgba(255,255,255,.1)" onclick="goAdmin()">🔐 Admin Access</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ USER APP ══════ -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-brand" onclick="goPage('home')">
+      <div class="topbar-logo">🌿</div>
+      <span class="topbar-name">Health is <em>Wealth</em></span>
+    </div>
+    <div class="topbar-actions">
+      <button class="topbar-chip" id="tbStreak">🔥 0</button>
+      <button class="topbar-chip" id="tbWallet" onclick="goPage('wallet')">₹0</button>
+      <button class="topbar-icon" onclick="toggleTheme()">🌙</button>
+      <button class="topbar-icon" onclick="doLogout()">Exit</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="pgHome" class="pg on">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-greeting">Good day,</div>
+        <div class="hero-name" id="heroName">Welcome, <em>Friend</em> 👋</div>
+        <div class="hero-grid">
+          <div class="hero-stat"><div class="hero-stat-val" id="hKm">0.00</div><div class="hero-stat-label">KM Today</div></div>
+          <div class="hero-stat"><div class="hero-stat-val" id="hEarned">₹0</div><div class="hero-stat-label">Total Earned</div></div>
+          <div class="hero-stat"><div class="hero-stat-val" id="hRefs">0</div><div class="hero-stat-label">Paid Referrals</div></div>
+        </div>
+      </div>
+
+      <div class="section-label"><span>Wellness Score</span></div>
+      <div class="card">
+        <div class="score-section">
+          <div class="score-ring-wrap">
+            <svg width="96" height="96" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="40" fill="none" stroke="var(--bg3)" stroke-width="7"/>
+              <circle id="ringCircle" cx="48" cy="48" r="40" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251"/>
+            </svg>
+            <div class="score-ring-inner">
+              <span class="score-number" id="scoreNum">0</span>
+              <span class="score-max">/ 100</span>
+            </div>
+          </div>
+          <div class="score-metrics">
+            <div class="score-metric"><span class="score-metric-icon">🏃</span><span>KM</span><span class="score-metric-val" id="smKm">—</span></div>
+            <div class="score-metric"><span class="score-metric-icon">💧</span><span>Water</span><span class="score-metric-val" id="smWater">—</span></div>
+            <div class="score-metric"><span class="score-metric-icon">😴</span><span>Sleep</span><span class="score-metric-val" id="smSleep">—</span></div>
+            <div class="score-metric"><span class="score-metric-icon">😊</span><span>Mood</span><span class="score-metric-val" id="smMood">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label"><span>Today's Stats</span></div>
+      <div class="stat-grid">
+        <div class="stat-card sc-walk">
+          <div class="stat-val" id="stKm">0.00</div>
+          <div class="stat-label">KM Walked</div>
+          <div class="stat-sub" id="stKmCap">Cap: 0 / 0 KM</div>
+          <div class="mini-bar"><div class="mini-bar-fill mb-walk" id="pbKm" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card sc-earn">
+          <div class="stat-val" id="stEarned">₹0</div>
+          <div class="stat-label">Total Balance</div>
+          <div class="stat-sub">Walk + Referral</div>
+        </div>
+        <div class="stat-card sc-refs">
+          <div class="stat-val" id="stRefs">0</div>
+          <div class="stat-label">Paid Referrals</div>
+          <div class="stat-sub" id="stRefEarned">₹0 earned</div>
+          <div class="mini-bar"><div class="mini-bar-fill mb-refs" id="pbRef" style="width:0%"></div></div>
+        </div>
+        <div class="stat-card sc-streak">
+          <div class="stat-val" id="stStreak">0</div>
+          <div class="stat-label">Day Streak</div>
+          <div class="stat-sub">Keep walking!</div>
+        </div>
+      </div>
+
+      <div class="section-label"><span>Quick Log</span></div>
+      <div class="card">
+        <div class="grid2" style="margin-bottom:10px">
+          <div class="field" style="margin-bottom:0"><label class="field-label">Glasses of Water</label><input class="inp inp-sm" type="number" id="inpWater" placeholder="0–20" min="0" max="20"/></div>
+          <div class="field" style="margin-bottom:0"><label class="field-label">Hours Slept</label><input class="inp inp-sm" type="number" id="inpSleep" placeholder="0–24" min="0" max="24"/></div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="saveLog()">📊 Save Today's Log</button>
+      </div>
+
+      <div class="section-label"><span>Mood Check-In</span></div>
+      <div class="card card-sm">
+        <div class="mood-grid">
+          <button class="mood-btn" onclick="setMood(this,'😄','Great')">😄</button>
+          <button class="mood-btn" onclick="setMood(this,'😊','Good')">😊</button>
+          <button class="mood-btn" onclick="setMood(this,'😐','Okay')">😐</button>
+          <button class="mood-btn" onclick="setMood(this,'😔','Low')">😔</button>
+          <button class="mood-btn" onclick="setMood(this,'😤','Stressed')">😤</button>
+          <button class="mood-btn" onclick="setMood(this,'😴','Tired')">😴</button>
+        </div>
+        <div class="caption text-center mt8" id="moodLabel">Tap to log your mood</div>
+      </div>
+
+      <div class="section-label"><span>Weekly Streak</span></div>
+      <div class="card card-sm"><div id="streakRow" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:4px 0"></div></div>
+
+      <div class="alert alert-blue mt8">
+        <span class="alert-icon">💡</span>
+        <span>Pay ₹1,999 once → earn ₹1/KM walking (300 KM cap per referral) + ₹300 per paid referral. Top referrer wins a <strong>CAR</strong>! 🚗</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EARN -->
+  <div id="pgEarn" class="pg">
+    <div class="wrap">
+
+      <!-- GPS SECTION -->
+      <div class="section-label"><span>🛰 GPS Walk & Earn</span></div>
+
+      <!-- LOCKED -->
+      <div id="gpsLocked" class="gps-locked-card" style="display:none">
+        <div class="lock-icon">🔒</div>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--tx);margin-bottom:8px">Walking Earn Locked</h3>
+        <p class="body-sm mb16">Pay ₹1,999 once to unlock GPS walk earning (₹1 per KM) and referral rewards. Each referral gives you 300 more KM to earn from.</p>
+        <button class="btn btn-gold btn-full" onclick="goPage('pay')">💳 Pay ₹1,999 to Unlock</button>
+      </div>
+
+      <!-- ACTIVE GPS -->
+      <div id="gpsActive" style="display:none">
+        <!-- KM CAP INFO -->
+        <div class="km-cap-card" id="kmCapCard">
+          <div class="km-cap-row">
+            <div class="km-cap-icon">🎯</div>
+            <div>
+              <div class="km-cap-title">Your KM Earning Cap</div>
+              <div class="km-cap-desc" id="kmCapDesc">Each paid referral gives you 300 KM to walk and earn. Refer more friends to get more KM!</div>
+            </div>
+          </div>
+          <div class="km-cap-progress">
+            <div class="km-cap-labels">
+              <span id="kmCapDone">0 KM walked</span>
+              <span id="kmCapTotal">0 KM cap</span>
+            </div>
+            <div class="km-cap-bar"><div class="km-cap-fill" id="kmCapFill" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="gps-hero">
+          <div class="gps-status-row">
+            <div class="gps-dot gps-dot-off" id="gpsDot"></div>
+            <span class="gps-status-text" id="gpsTxt">Tap Start to begin tracking</span>
+          </div>
+          <div class="gps-metrics">
+            <div class="gps-metric"><div class="gps-metric-val" id="gpsKm">0.00</div><div class="gps-metric-label">KM Session</div></div>
+            <div class="gps-metric"><div class="gps-metric-val" id="gpsSpd">0.0</div><div class="gps-metric-label">km/h</div></div>
+            <div class="gps-metric"><div class="gps-metric-val" id="gpsEarn">₹0</div><div class="gps-metric-label">Session Earn</div></div>
+          </div>
+          <div class="gps-bar-track"><div class="gps-bar-fill" id="gpsBarFill" style="width:0%"></div></div>
+          <div class="gps-limit-text" id="gpsLimitTxt">Cap: 0 KM · Walked: 0 KM</div>
+          <div class="gps-buttons">
+            <button class="gps-btn gps-start" id="gpsStartBtn" onclick="startGPS()">📍 Start Walk</button>
+            <button class="gps-btn gps-pause-btn hidden" id="gpsPauseBtn" onclick="pauseGPS()">⏸ Pause</button>
+            <button class="gps-btn gps-stop hidden" id="gpsStopBtn" onclick="stopGPS()">⏹ Stop & Save</button>
+          </div>
+          <div class="gps-note">🏃 ₹1 per KM · GPS verified only · Walking speed · Earn cap tied to referrals</div>
+        </div>
+
+        <!-- REFERRAL PRIZES -->
+        <div class="section-label"><span>🏆 Referral Prizes</span></div>
+        <div class="prize-card prize-1">
+          <div class="prize-left">
+            <div class="prize-rank prize-rank-1">🥇 Top Referrer</div>
+            <div class="prize-name prize-name-1">Wins a <em>CAR</em></div>
+            <div class="prize-desc">Most paid referrals overall</div>
+          </div>
+          <div class="prize-icon">🚗</div>
+        </div>
+        <div class="prize-card prize-2">
+          <div class="prize-left">
+            <div class="prize-rank prize-rank-2">🥈 2nd Referrer</div>
+            <div class="prize-name prize-name-2">Wins <em>10 Grams Gold</em></div>
+            <div class="prize-desc">2nd most paid referrals</div>
+          </div>
+          <div class="prize-icon">🏅</div>
+        </div>
+        <div class="prize-card prize-3">
+          <div class="prize-left">
+            <div class="prize-rank prize-rank-3">🥉 3rd Referrer</div>
+            <div class="prize-name prize-name-3">Wins a <em>Bike</em></div>
+            <div class="prize-desc">3rd most paid referrals</div>
+          </div>
+          <div class="prize-icon">🏍️</div>
+        </div>
+
+        <!-- YOUR REF CODE -->
+        <div class="section-label"><span>Your Referral Code</span></div>
+        <div class="ref-hero">
+          <div class="ref-label">Share your code — earn ₹300 + 300 KM cap per paid friend</div>
+          <div class="ref-code-display" id="refCode">------</div>
+          <div class="ref-url" id="refUrl">healthiswealth.app/ref/------</div>
+          <div class="ref-share-btns">
+            <button class="ref-share-btn rsb-copy" onclick="copyRef()">📋 Copy</button>
+            <button class="ref-share-btn rsb-wa" onclick="shareWA()">📱 WhatsApp</button>
+            <button class="ref-share-btn rsb-tg" onclick="shareTG()">✈ Telegram</button>
+          </div>
+        </div>
+
+        <!-- LEADERBOARD -->
+        <div class="section-label"><span>🏆 Leaderboard</span></div>
+        <div class="card" id="leaderboardCard">
+          <div class="empty-state"><div class="empty-state-icon">🏆</div><div class="empty-state-text">Loading leaderboard…</div></div>
+        </div>
+
+        <!-- MY REFERRALS -->
+        <div class="section-label"><span>My Referrals</span></div>
+        <div class="card" id="myRefsCard">
+          <div class="empty-state"><div class="empty-state-icon">👥</div><div class="empty-state-text">No referrals yet. Share your code!</div></div>
+        </div>
+      </div>
+
+      <!-- HOW IT WORKS (always visible) -->
+      <div class="section-label"><span>How It Works</span></div>
+      <div class="card">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div><div class="step-title">💳 Pay ₹1,999 Once</div><div class="step-desc">Unlocks GPS Walk Earning and Referral Rewards. One-time, lifetime access.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div><div class="step-title">🛰 Walk via GPS, Earn ₹1/KM</div><div class="step-desc">GPS auto-tracks your walk. No manual entry. Anti-cheat walking speed verification.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div><div class="step-title">📤 Refer a Friend → ₹300 + 300 KM</div><div class="step-desc">Every time you refer someone who pays ₹1,999 — you earn ₹300 cash AND your KM earn cap increases by 300 KM. Refer more, walk more, earn more!</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div><div class="step-title">🏆 Win Grand Prizes</div><div class="step-desc">Top referrer wins a Car · 2nd wins 10 Grams Gold · 3rd wins a Bike. No time limit — compete at your own pace.</div></div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div><div class="step-title">💸 Withdraw Anytime</div><div class="step-desc">Min ₹50 to any UPI ID. Processed in 1–3 business days.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAY -->
+  <div id="pgPay" class="pg">
+    <div class="wrap">
+      <div style="background:linear-gradient(135deg,var(--ink),var(--ink2));border-radius:var(--r20);padding:28px 20px;text-align:center;margin-bottom:18px;position:relative;overflow:hidden">
+        <div style="position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(200,168,74,.07)"></div>
+        <div style="font-size:3.2rem;margin-bottom:14px">🔓</div>
+        <h2 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:#fff;margin-bottom:6px">Unlock Walking Income</h2>
+        <p style="font-size:.84rem;color:rgba(255,255,255,.45);margin-bottom:18px">One-time payment · Lifetime access</p>
+        <div style="display:inline-block;background:linear-gradient(135deg,var(--gold3),var(--gold2));color:var(--ink);padding:10px 30px;border-radius:var(--r-full);font-family:'DM Serif Display',serif;font-size:1.35rem;font-weight:400">₹1,999</div>
+      </div>
+
+      <div class="alert alert-blue mb12">
+        <span class="alert-icon">✅</span>
+        <div><strong>What you get forever:</strong><br>🛰 GPS Walk Earn — ₹1/KM (starts with 300 KM cap)<br>📤 ₹300 cash + 300 KM extra cap per paid referral<br>🏆 Compete for Car, Gold & Bike prizes</div>
+      </div>
+
+      <div id="payPending" class="alert alert-gold mb12 hidden">
+        <span class="alert-icon">⏳</span>
+        <div><strong>Payment under review</strong><br>Admin will verify within 24 hours. Walk Earn + Referral activate after approval.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">Pay via UPI</div>
+        <div class="upi-step">
+          <div class="upi-step-num">1</div>
+          <div style="flex:1">
+            <div class="body-sm fw7 mb8">Pay ₹1,999 to this UPI ID</div>
+            <div class="upi-id-display">bonagirispinoj-1@oksbi</div>
+            <button class="btn btn-ghost btn-sm mt8" onclick="copyUPI()">📋 Copy UPI ID</button>
+          </div>
+        </div>
+        <div class="upi-step">
+          <div class="upi-step-num">2</div>
+          <div class="body-sm">Open any UPI app below, pay ₹1,999, then enter the Transaction ID here.</div>
+        </div>
+        <div style="margin:12px 0">
+          <button class="upi-app-btn uab-gpay" onclick="openUPI('gpay')">🔵 Open Google Pay</button>
+          <button class="upi-app-btn uab-phone" onclick="openUPI('phonepe')">💜 Open PhonePe</button>
+          <button class="upi-app-btn uab-bhim" onclick="openUPI('bhim')">🔷 Open BHIM UPI</button>
+          <button class="upi-app-btn uab-other" onclick="openUPI('other')">📲 Any UPI App</button>
+        </div>
+        <div class="upi-step">
+          <div class="upi-step-num">3</div>
+          <div style="width:100%">
+            <div class="body-sm fw7 mb8">Enter Transaction / UTR ID</div>
+            <input class="inp" id="txnId" placeholder="12-digit transaction ID" inputmode="numeric"/>
+          </div>
+        </div>
+        <button class="btn btn-gold btn-full mt8" onclick="submitPayment()">✅ Submit for Verification</button>
+        <div class="caption text-center mt8">Admin verifies within 24 hours · Access activates after approval</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELLNESS -->
+  <div id="pgWell" class="pg">
+    <div class="wrap">
+      <div class="section-label"><span>🧘 Meditation Timer</span></div>
+      <div class="card text-center" style="padding:22px">
+        <div class="med-ring" id="medRing">🧘</div>
+        <div class="med-time" id="medDisplay">05:00</div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" onclick="setMedTime(5)">5 min</button>
+          <button class="btn btn-ghost btn-sm" onclick="setMedTime(10)">10 min</button>
+          <button class="btn btn-ghost btn-sm" onclick="setMedTime(15)">15 min</button>
+          <button class="btn btn-ghost btn-sm" onclick="setMedTime(20)">20 min</button>
+        </div>
+        <button class="btn btn-primary btn-full mt12" id="medBtn" onclick="toggleMed()">▶ Start</button>
+      </div>
+
+      <div class="section-label"><span>🌬 Breathing (4-7-8)</span></div>
+      <div class="card text-center" style="padding:22px">
+        <div class="breath-orb" id="breathOrb">Tap Start</div>
+        <div class="body-sm mb12" id="breathLbl">4-7-8 Breathing Technique</div>
+        <button class="btn btn-primary" onclick="toggleBreath()" id="breathBtn">▶ Start</button>
+      </div>
+
+      <div class="section-label"><span>📋 Daily Routine</span></div>
+      <div class="card" id="routineCard"></div>
+
+      <div class="section-label"><span>🏥 Emergency</span></div>
+      <button class="sos-button mb12" onclick="triggerSOS()">🆘 SOS Emergency Call</button>
+
+      <div class="section-label"><span>🩺 First Aid Guide</span></div>
+      <div id="firstAidList"></div>
+
+      <div class="section-label"><span>🪑 Posture Reminder</span></div>
+      <div class="card text-center card-sm">
+        <div style="font-size:1.5rem;margin-bottom:8px">🪑</div>
+        <div style="font-weight:600;color:var(--tx2);margin-bottom:4px">Posture Check</div>
+        <div class="body-sm mb12">Set a reminder to sit straight and stretch</div>
+        <button class="btn btn-ghost btn-sm" onclick="startPostureTimer()">Set 30-min Reminder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WALLET -->
+  <div id="pgWallet" class="pg">
+    <div class="wrap">
+      <div class="wallet-hero">
+        <div class="wallet-label">Total Balance</div>
+        <div class="wallet-amount">₹<em id="walletBal">0</em></div>
+        <div class="wallet-sub">Walking + Referral earnings</div>
+        <div class="wallet-actions">
+          <button class="wallet-action-btn wab-primary" onclick="document.getElementById('wdSection').scrollIntoView({behavior:'smooth'})">💸 Withdraw</button>
+          <button class="wallet-action-btn wab-secondary" onclick="loadTxns()">📋 Refresh History</button>
+        </div>
+      </div>
+
+      <div id="wdSection">
+        <div class="section-label"><span>Request Withdrawal</span></div>
+        <div class="card">
+          <div class="body-sm mb12">Minimum ₹50 · Processed in 1–3 business days</div>
+          <input class="inp" type="number" id="wdAmt" placeholder="Amount to withdraw (min ₹50)" inputmode="decimal" style="margin-bottom:10px"/>
+          <input class="inp" type="text" id="wdUPI" placeholder="Your UPI ID (e.g. name@upi)" style="margin-bottom:10px"/>
+          <button class="btn btn-primary btn-full" onclick="requestWithdraw()">💸 Request Withdrawal</button>
+        </div>
+      </div>
+
+      <div class="section-label"><span>Transaction History</span></div>
+      <div class="card" id="txnCard">
+        <div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-text">No transactions yet</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="pgProfile" class="pg">
+    <div class="wrap">
+      <div class="card text-center" style="padding:26px">
+        <div class="profile-avatar">🌿</div>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--tx)" id="profName">—</h3>
+        <div class="caption mt4" id="profEmail">—</div>
+        <div class="mt10" id="profBadge"></div>
+      </div>
+
+      <div class="section-label"><span>Health Profile</span></div>
+      <div class="card">
+        <div class="grid2">
+          <div class="field" style="margin-bottom:0"><label class="field-label">Age</label><input class="inp inp-sm" type="number" id="profAge" placeholder="Years" min="1" max="120"/></div>
+          <div><label class="field-label">Gender</label><select class="inp inp-sm" id="profGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="field" style="margin-bottom:0"><label class="field-label">Weight (kg)</label><input class="inp inp-sm" type="number" id="profWeight" placeholder="kg" min="10"/></div>
+          <div><label class="field-label">Height (cm)</label><input class="inp inp-sm" type="number" id="profHeight" placeholder="cm" min="50"/></div>
+        </div>
+        <button class="btn btn-primary btn-full mt12" onclick="saveProfile()">💾 Save Profile</button>
+      </div>
+
+      <div class="section-label"><span>Settings</span></div>
+      <div class="card">
+        <div class="flex justify-between" style="padding:9px 0;border-bottom:1px solid var(--bd)">
+          <span class="body-sm">🌙 Dark Mode</span>
+          <button class="btn btn-ghost btn-sm" onclick="toggleTheme()">Toggle</button>
+        </div>
+        <div class="flex justify-between" style="padding:9px 0">
+          <span class="body-sm">🗑 Clear Today's Log</span>
+          <button class="btn btn-danger btn-sm" onclick="clearLog()">Clear</button>
+        </div>
+      </div>
+      <button class="btn btn-full btn-danger mt8" onclick="doLogout()">🚪 Sign Out</button>
+    </div>
+  </div>
+</div><!-- end #app -->
+
+<!-- BOTTOM NAV -->
+<div class="bnav" id="bnav" style="display:none">
+  <button class="bnav-btn on" onclick="goPage('home')" id="bn-home"><span class="bnav-icon">🏠</span><span class="bnav-label">Home</span></button>
+  <button class="bnav-btn" onclick="goPage('earn')" id="bn-earn"><span class="bnav-icon">🏃</span><span class="bnav-label">Earn</span></button>
+  <button class="bnav-btn" onclick="goPage('pay')" id="bn-pay"><span class="bnav-icon">💳</span><span class="bnav-label">Pay</span></button>
+  <button class="bnav-btn" onclick="goPage('well')" id="bn-well"><span class="bnav-icon">🧘</span><span class="bnav-label">Wellness</span></button>
+  <button class="bnav-btn" onclick="goPage('wallet')" id="bn-wallet"><span class="bnav-icon">💰</span><span class="bnav-label">Wallet</span></button>
+  <button class="bnav-btn" onclick="goPage('profile')" id="bn-profile"><span class="bnav-icon">👤</span><span class="bnav-label">Me</span></button>
+</div>
+
+<!-- ══════ ADMIN APP ══════ -->
+<div id="adminApp">
+  <div class="adm-header">
+    <div class="adm-header-title">🌿 Health is <em>Wealth</em> — Admin</div>
+    <div class="flex gap8">
+      <span class="badge badge-gold" id="admBadge">Admin</span>
+      <button onclick="adminLogout()" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);padding:5px 11px;border-radius:8px;cursor:pointer;font-size:.72rem;font-family:'Inter',sans-serif;">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Admin Login -->
+  <div id="admLoginScreen" class="adm-login-screen">
+    <div class="adm-login-card">
+      <h2>Admin Sign In</h2>
+      <p>Health is Wealth Management Console</p>
+      <div class="adm-field"><label>Email Address</label><input class="adm-inp" type="email" id="admEmail" placeholder="bonagirispinoj@gmail.com" value="bonagirispinoj@gmail.com" autocomplete="email"/></div>
+      <div class="adm-field"><label>Password</label><input class="adm-inp" type="password" id="admPass" placeholder="Admin password" autocomplete="current-password"/></div>
+      <button class="adm-submit" onclick="adminLogin()">Sign In to Admin Panel</button>
+      <div class="adm-err" id="admErr"></div>
+      <div class="adm-back-link"><button onclick="showAuthScreen()">← Back to User App</button></div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admDash" style="display:none">
+    <div class="adm-tabs">
+      <button class="adm-tab on" onclick="admTab(this,'aDash')">📊 Dashboard</button>
+      <button class="adm-tab" onclick="admTab(this,'aWD')">💸 Withdrawals</button>
+      <button class="adm-tab" onclick="admTab(this,'aPay')">💳 Payments</button>
+      <button class="adm-tab" onclick="admTab(this,'aUsers')">👥 Users</button>
+      <button class="adm-tab" onclick="admTab(this,'aLeader')">🏆 Leaderboard</button>
+    </div>
+    <div class="adm-body">
+
+      <!-- Dashboard -->
+      <div id="aDash">
+        <div class="adm-kpi-grid">
+          <div class="adm-kpi"><div class="adm-kpi-val" id="kpiUsers">—</div><div class="adm-kpi-label">Total Users</div></div>
+          <div class="adm-kpi"><div class="adm-kpi-val" id="kpiPaid">—</div><div class="adm-kpi-label">Paid Users</div></div>
+          <div class="adm-kpi"><div class="adm-kpi-val" id="kpiPendWD">—</div><div class="adm-kpi-label">Pending Withdrawals</div></div>
+          <div class="adm-kpi"><div class="adm-kpi-val" id="kpiPendPay">—</div><div class="adm-kpi-label">Pending Payments</div></div>
+          <div class="adm-kpi"><div class="adm-kpi-val" id="kpiKm">—</div><div class="adm-kpi-label">Total KM Walked</div></div>
+          <div class="adm-kpi"><div class="adm-kpi-val" id="kpiBal">—</div><div class="adm-kpi-label">Total ₹ Balance</div></div>
+        </div>
+        <div class="adm-section">
+          <div class="adm-section-header">
+            <span class="adm-section-title">Admin: bonagirispinoj@gmail.com</span>
+            <button class="adm-refresh" onclick="loadAdmStats()">🔄 Refresh</button>
+          </div>
+          <div class="adm-info-panel">
+            <p>💳 <strong>Payments</strong> — Approve = activates GPS Walk + Referral + credits ₹300 to referrer & +300 KM cap</p>
+            <p>💸 <strong>Withdrawals</strong> — Approve to mark paid, Reject to auto-refund to user balance</p>
+            <p>👥 <strong>Users</strong> — View all users, KM walked, balance, paid status</p>
+            <p>🏆 <strong>Leaderboard</strong> — See top referrers to determine prize winners</p>
+            <p>📌 <strong>KM Cap Logic</strong> — Base 300 KM per user + 300 KM per each paid referral</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Withdrawals -->
+      <div id="aWD" style="display:none">
+        <div class="adm-section">
+          <div class="adm-section-header"><span class="adm-section-title">💸 Withdrawal Requests</span><button class="adm-refresh" onclick="loadAdmWD()">🔄 Refresh</button></div>
+          <div style="overflow-x:auto">
+            <table class="adm-table">
+              <thead><tr><th>User</th><th>Amount</th><th>UPI ID</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+              <tbody id="wdBody"><tr class="adm-empty-row"><td colspan="6">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payments -->
+      <div id="aPay" style="display:none">
+        <div class="adm-section">
+          <div class="adm-section-header"><span class="adm-section-title">💳 Payment Verifications</span><button class="adm-refresh" onclick="loadAdmPay()">🔄 Refresh</button></div>
+          <div style="overflow-x:auto">
+            <table class="adm-table">
+              <thead><tr><th>User</th><th>Amount</th><th>Txn ID</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+              <tbody id="payBody"><tr class="adm-empty-row"><td colspan="6">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div id="aUsers" style="display:none">
+        <div class="adm-section">
+          <div class="adm-section-header"><span class="adm-section-title">👥 All Users</span><button class="adm-refresh" onclick="loadAdmUsers()">🔄 Refresh</button></div>
+          <div style="overflow-x:auto">
+            <table class="adm-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Ref Code</th><th>Balance</th><th>KM Cap</th><th>KM Walked</th><th>Refs</th><th>Status</th></tr></thead>
+              <tbody id="usersBody"><tr class="adm-empty-row"><td colspan="8">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div id="aLeader" style="display:none">
+        <div class="adm-section">
+          <div class="adm-section-header"><span class="adm-section-title">🏆 Prize Leaderboard</span><button class="adm-refresh" onclick="loadAdmLeader()">🔄 Refresh</button></div>
+          <div style="overflow-x:auto">
+            <table class="adm-table">
+              <thead><tr><th>Rank</th><th>Name</th><th>Email</th><th>Paid Referrals</th><th>Prize</th></tr></thead>
+              <tbody id="leaderBody"><tr class="adm-empty-row"><td colspan="5">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-ring" id="modalIcon">✅</div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--tx);margin-bottom:8px" id="modalTitle">Done!</h3>
+    <p class="body-sm mb20" id="modalMsg">Your request was submitted.</p>
+    <button class="btn btn-primary btn-full" onclick="closeModal()">Continue</button>
+  </div>
+</div>
+
+<div id="postureTimer">🪑 30:00</div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ══════════════════════════════════════════════
+   HEALTH IS WEALTH v4 — Complete Platform
+   Admin:  bonagirispinoj@gmail.com
+   UPI:    bonagirispinoj-1@oksbi
+   ══════════════════════════════════════════════ */
+
+const CFG = {
+  admin:     'bonagirispinoj@gmail.com',
+  upi:       'bonagirispinoj-1@oksbi',
+  price:     1999,
+  kmPerRef:  300,   // KM cap added per paid referral
+  kmBase:    300,   // Starting KM cap for new paid users (first referral = self paying)
+  kmRate:    1,     // ₹ per KM
+  refBonus:  300,   // ₹ per paid referral
+};
+
+/* ── Firebase ── */
+const FB_CONFIG = {
+  apiKey:"AIzaSyBIebPXVjzVBZl380ZCELg2LUSCLr-6QrE",
+  authDomain:"neurocoin-ntc.firebaseapp.com",
+  projectId:"neurocoin-ntc",
+  storageBucket:"neurocoin-ntc.firebasestorage.app",
+  messagingSenderId:"1040732555800",
+  appId:"1:1040732555800:web:55e63b5ff81781c6b1916d"
+};
+let db=null, auth=null, CU=null;
+try {
+  if (!firebase.apps.length) firebase.initializeApp(FB_CONFIG);
+  auth = firebase.auth();
+  db   = firebase.firestore();
+  // Offline persistence
+  db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+} catch(e){ console.error('Firebase init:', e); }
+
+/* ── Security ── */
+let _att=0, _lock=0;
+function checkRL(){ if(Date.now()<_lock){return `Too many attempts. Wait ${Math.ceil((_lock-Date.now())/60000)} min.`;} return null; }
+function failAtt(){ _att++; if(_att>=5){_lock=Date.now()+15*60*1000;_att=0;} }
+function goodAtt(){ _att=0;_lock=0; }
+function san(s){ return typeof s==='string'?s.replace(/[<>'"&]/g,c=>({'<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;','&':'&amp;'}[c])).trim().slice(0,400):''; }
+function isEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e||'')); }
+function esc(s){ return String(s||'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ── App State ── */
+let S={water:0,sleep:0,mood:'',streak:0,wallet:0,refCode:'',refCount:0,paid:false,payStatus:'none',profile:{},totalKm:0,kmCap:0,sessionEarned:0};
+
+/* ── GPS State ── */
+let GPS={watchId:null,lastPos:null,sessionKm:0,running:false,paused:false,pendingKm:0};
+
+/* ── Realtime unsubs ── */
+let unsubUser=null, unsubAdmWD=null, unsubAdmPay=null;
+
+/* ═══ INIT ═══ */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>el('splash').classList.add('gone'), 3000);
+  if (location.hash==='#admin'){ showAdminPanel(); return; }
+  if (!auth){ showAuth(); return; }
+  auth.onAuthStateChanged(user=>{
+    if(user){ CU=user; onLogin(user); }
+    else{ CU=null; stopGPS(); showAuth(); }
+  });
+});
+window.addEventListener('hashchange', ()=>{
+  if(location.hash==='#admin') showAdminPanel();
+  else if(CU) showApp();
+  else showAuth();
+});
+
+/* ═══ HELPERS ═══ */
+const el   = id => document.getElementById(id);
+const setT = (id,t) => { const e=el(id); if(e) e.textContent=t; };
+const show = (id,v) => { const e=el(id); if(e) e.style.display=v?'block':'none'; };
+const showHide = (id,v) => { const e=el(id); if(!e)return; v?e.classList.remove('hidden'):e.classList.add('hidden'); };
+const today = ()=> new Date().toISOString().slice(0,10);
+const fmtN  = v => Math.floor(parseFloat(v)||0).toLocaleString('en-IN');
+const fmtKm = v => parseFloat(v||0).toFixed(2);
+
+/* ═══ SCREENS ═══ */
+function showAuth(){
+  el('authScreen').style.display='flex';
+  el('app').style.display='none';
+  el('bnav').style.display='none';
+  el('adminApp').style.display='none';
+}
+function showApp(){
+  el('authScreen').style.display='none';
+  el('app').style.display='block';
+  el('bnav').style.display='flex';
+  el('adminApp').style.display='none';
+}
+function showAdminPanel(){
+  el('authScreen').style.display='none';
+  el('app').style.display='none';
+  el('bnav').style.display='none';
+  el('adminApp').style.display='block';
+}
+function showAuthScreen(){ history.replaceState(null,'',location.pathname); showAuth(); }
+
+/* ═══ AUTH ═══ */
+function switchTab(tab){
+  ['login','signup'].forEach(t=>{
+    el(`tab${t[0].toUpperCase()+t.slice(1)}`).classList.toggle('on', t===tab);
+    el(`form${t[0].toUpperCase()+t.slice(1)}`).classList.toggle('hidden', t!==tab);
+  });
+  ['loginErr','signupErr','signupOk'].forEach(id=>setT(id,''));
+}
+function goAdmin(){ location.hash='#admin'; }
+
+async function doLogin(){
+  const btn=el('btnLogin'), err=el('loginErr'); err.textContent='';
+  const rl=checkRL(); if(rl){err.textContent=rl;return;}
+  const email=(el('loginEmail').value||'').trim().toLowerCase();
+  const pass=el('loginPass').value||'';
+  if(!isEmail(email)){err.textContent='Enter a valid email address.';return;}
+  if(!pass){err.textContent='Password is required.';return;}
+  btn.disabled=true; btn.textContent='Signing in…';
+  try{ await auth.signInWithEmailAndPassword(email,pass); goodAtt(); }
+  catch(e){ failAtt(); err.textContent=fmtErr(e.code); }
+  finally{ btn.disabled=false; btn.textContent='Sign In →'; }
+}
+
+async function doSignup(){
+  const btn=el('btnSignup'),err=el('signupErr'),ok=el('signupOk');
+  err.textContent=''; ok.textContent='';
+  const name=san(el('sName').value);
+  const email=(el('sEmail').value||'').trim().toLowerCase();
+  const pass=el('sPass').value||'';
+  const refInput=san(el('sRef').value).toUpperCase().trim();
+  if(!name||name.length<2){err.textContent='Enter your full name.';return;}
+  if(!isEmail(email)){err.textContent='Enter a valid email.';return;}
+  if(!pass||pass.length<8){err.textContent='Password must be 8+ characters.';return;}
+  btn.disabled=true; btn.textContent='Creating account…';
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(email,pass);
+    await cred.user.updateProfile({displayName:name});
+    const code=mkCode(name,cred.user.uid);
+    await db.collection('users').doc(cred.user.uid).set({
+      name,email,refCode:code,
+      referredBy:refInput||null,
+      wallet:0,balance:0,
+      paid:false,payStatus:'none',
+      streak:0,
+      totalKm:0,
+      kmCap:0,       // starts at 0 — increases to CFG.kmBase when they pay, +300 per referral
+      refCount:0,
+      joinedAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    // Record referral pending (will credit when new user pays)
+    if(refInput) await logPendingReferral(refInput, cred.user.uid, name);
+    ok.textContent='✅ Account created! Welcome to Health is Wealth!';
+    goodAtt();
+  }catch(e){ failAtt(); err.textContent=fmtErr(e.code); }
+  finally{ btn.disabled=false; btn.textContent='Create Account →'; }
+}
+
+function mkCode(name,uid){
+  const n=name.replace(/[^a-zA-Z]/g,'').toUpperCase().slice(0,4).padEnd(4,'X');
+  return n+uid.slice(-4).toUpperCase();
+}
+
+async function logPendingReferral(refCode,newUid,newName){
+  try{
+    const snap=await db.collection('users').where('refCode','==',refCode).limit(1).get();
+    if(snap.empty) return;
+    // Check if referrer is a paid user
+    const referrerData=snap.docs[0].data();
+    // Store pending referral regardless — credit when new user pays
+    await db.collection('referrals').add({
+      referrerId:snap.docs[0].id,
+      referrerId_code:refCode,
+      referredId:newUid,
+      referredName:newName,
+      status:'pending',
+      amount:CFG.refBonus,
+      kmBonus:CFG.kmPerRef,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }catch(e){ console.error('logPendingReferral:',e); }
+}
+
+async function forgotPwd(){
+  const email=(el('loginEmail').value||'').trim().toLowerCase();
+  if(!isEmail(email)){el('loginErr').textContent='Enter your email first.';return;}
+  try{
+    await auth.sendPasswordResetEmail(email);
+    el('loginErr').style.color='#7aefac';
+    el('loginErr').textContent='✅ Password reset link sent!';
+  }catch(e){el('loginErr').textContent=fmtErr(e.code);}
+}
+
+async function doLogout(){
+  if(!confirm('Sign out?'))return;
+  stopGPS();
+  if(unsubUser){unsubUser();unsubUser=null;}
+  await auth.signOut();
+  CU=null;
+  S={water:0,sleep:0,mood:'',streak:0,wallet:0,refCode:'',refCount:0,paid:false,payStatus:'none',profile:{},totalKm:0,kmCap:0,sessionEarned:0};
+  showAuth();
+}
+
+function fmtErr(code){
+  return({'auth/user-not-found':'No account with this email.','auth/wrong-password':'Incorrect password.','auth/invalid-credential':'Invalid email or password.','auth/email-already-in-use':'Email already registered.','auth/weak-password':'Password must be 8+ characters.','auth/invalid-email':'Invalid email address.','auth/too-many-requests':'Too many attempts. Please wait.','auth/network-request-failed':'Network error. Check your connection.'}[code])||'Something went wrong. Try again.';
+}
+
+/* ═══ USER DATA ═══ */
+async function onLogin(user){
+  showApp();
+  if(unsubUser) unsubUser();
+  unsubUser = db.collection('users').doc(user.uid).onSnapshot(snap=>{
+    if(!snap||!snap.exists)return;
+    const d=snap.data();
+    S.wallet    = d.wallet||d.balance||0;
+    S.refCode   = d.refCode||mkCode(user.displayName||'',user.uid);
+    S.paid      = d.paid||false;
+    S.payStatus = d.payStatus||'none';
+    S.streak    = d.streak||0;
+    S.totalKm   = d.totalKm||0;
+    S.kmCap     = d.kmCap||0;
+    S.refCount  = d.refCount||0;
+    S.profile   = d.profile||{};
+    renderTopBar(); renderStats(); updateEarnUI(); updatePayUI();
+  },err=>console.error('onSnapshot user:',err));
+
+  // Load today log
+  try{
+    const log=await db.collection('users').doc(user.uid).collection('logs').doc(today()).get();
+    if(log.exists){const l=log.data();S.water=l.water||0;S.sleep=l.sleep||0;S.mood=l.mood||'';}
+  }catch(e){}
+
+  renderAll(user);
+  renderRoutine();
+  renderFirstAid();
+  loadReferrals(user.uid);
+  loadTxns();
+}
+
+/* ═══ RENDER ═══ */
+function renderAll(user){
+  const name=san(user.displayName||'Friend');
+  el('heroName').innerHTML=`Welcome, <em>${name}</em> 👋`;
+  setT('profName',name);
+  setT('profEmail',san(user.email||''));
+  const b=el('profBadge');
+  if(b) b.innerHTML=S.paid
+    ?'<span class="badge badge-green">✅ Active · GPS Earn Unlocked</span>'
+    :'<span class="badge badge-amber">🔒 Pay ₹1,999 to Unlock</span>';
+  if(S.profile.age)el('profAge').value=S.profile.age;
+  if(S.profile.gender)el('profGender').value=S.profile.gender;
+  if(S.profile.weight)el('profWeight').value=S.profile.weight;
+  if(S.profile.height)el('profHeight').value=S.profile.height;
+  el('inpWater').value=S.water||'';
+  el('inpSleep').value=S.sleep||'';
+  renderTopBar(); renderStats(); renderScore(); renderStreak();
+  updateEarnUI(); updatePayUI();
+  setT('refCode',S.refCode);
+  setT('refUrl',`healthiswealth.app/ref/${S.refCode}`);
+  setT('walletBal',fmtN(S.wallet));
+}
+
+function renderTopBar(){
+  setT('tbStreak',`🔥 ${S.streak}`);
+  setT('tbWallet',`₹${fmtN(S.wallet)}`);
+}
+
+function renderStats(){
+  setT('hKm',   fmtKm(S.totalKm));
+  setT('hEarned',`₹${fmtN(S.wallet)}`);
+  setT('hRefs',  String(S.refCount));
+  setT('stKm',   fmtKm(S.totalKm));
+  // KM Cap = totalKm / kmCap
+  setT('stKmCap',`${fmtKm(S.totalKm)} / ${S.kmCap} KM cap`);
+  setT('stEarned',`₹${fmtN(S.wallet)}`);
+  setT('stRefs',  String(S.refCount));
+  setT('stRefEarned',`₹${fmtN(S.refCount*CFG.refBonus)} earned`);
+  setT('stStreak', String(S.streak));
+  setT('walletBal',fmtN(S.wallet));
+  // Bars
+  const kmPct=S.kmCap>0?Math.min(100,(S.totalKm/S.kmCap)*100):0;
+  el('pbKm').style.width=kmPct+'%';
+  const refPct=Math.min(100,(S.refCount/10)*100);
+  el('pbRef').style.width=refPct+'%';
+  // GPS cap display
+  setT('kmCapDone',`${fmtKm(S.totalKm)} KM walked`);
+  setT('kmCapTotal',`${S.kmCap} KM cap`);
+  el('kmCapFill').style.width=kmPct+'%';
+  setT('kmCapDesc',`Base 300 KM + ${S.refCount} referral${S.refCount!==1?'s':''} × 300 KM = ${S.kmCap} KM total cap`);
+  setT('gpsLimitTxt',`Cap: ${S.kmCap} KM · Walked: ${fmtKm(S.totalKm)} KM`);
+  renderScore();
+}
+
+function renderScore(){
+  const kmScore=Math.min(30,Math.floor((parseFloat(S.totalKm)||0)/5*30));
+  const wScore=Math.min(25,Math.floor((S.water/8)*25));
+  const sScore=Math.min(25,Math.floor((S.sleep/8)*25));
+  const mScore=S.mood?20:0;
+  const sc=Math.min(100,kmScore+wScore+sScore+mScore);
+  setT('scoreNum',sc);
+  el('ringCircle').style.strokeDashoffset=251-(251*sc/100);
+  setT('smKm',   fmtKm(S.totalKm)+' km');
+  setT('smWater',S.water+'/8');
+  setT('smSleep',S.sleep+'h');
+  setT('smMood', S.mood||'—');
+}
+
+function renderStreak(){
+  const row=el('streakRow'); if(!row)return;
+  const days=['M','T','W','T','F','S','S'];
+  const td=new Date().getDay();
+  row.innerHTML=days.map((d,i)=>{
+    const di=(i+1)%7;
+    let bg,color,txt;
+    if(di===td){bg='#c8a84a';color='#0a1812';txt=d;}
+    else if((td-di+7)%7<S.streak){bg='#0a1812';color='#e8c96e';txt='✓';}
+    else{bg='var(--bg2)';color='var(--tx4)';txt=d;}
+    return `<div style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;background:${bg};color:${color};border:1px solid var(--bd)">${txt}</div>`;
+  }).join('');
+}
+
+function updateEarnUI(){
+  show('gpsLocked', !S.paid);
+  show('gpsActive',  S.paid);
+  if(S.paid && el('kmCapCard')) el('kmCapCard').style.display='block';
+}
+
+function updatePayUI(){
+  const pp=el('payPending');
+  if(pp) showHide('payPending', S.payStatus==='pending');
+}
+
+/* ═══ LOG ═══ */
+async function saveLog(){
+  if(!CU)return;
+  const water=Math.max(0,Math.min(30,parseInt(el('inpWater').value)||0));
+  const sleep=Math.max(0,Math.min(24,parseFloat(el('inpSleep').value)||0));
+  S.water=water; S.sleep=sleep;
+  try{
+    await db.collection('users').doc(CU.uid).collection('logs').doc(today()).set({
+      water,sleep,mood:S.mood,date:today(),
+      savedAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    S.streak=Math.min(365,S.streak+1);
+    await db.collection('users').doc(CU.uid).update({streak:S.streak});
+    renderAll(CU); showToast('✅ Log saved!');
+  }catch(e){showToast('⚠ Save failed');}
+}
+
+async function clearLog(){
+  if(!confirm("Clear today's log?"))return;
+  if(!CU)return;
+  try{
+    await db.collection('users').doc(CU.uid).collection('logs').doc(today()).delete();
+    S.water=0;S.sleep=0;S.mood='';
+    el('inpWater').value='';el('inpSleep').value='';
+    renderAll(CU); showToast('🗑 Log cleared');
+  }catch(e){showToast('⚠ Failed');}
+}
+
+function setMood(btn,emoji,label){
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  S.mood=emoji+' '+label;
+  setT('moodLabel',`Logged: ${emoji} ${label}`);
+  setT('smMood',emoji);
+  renderScore();
+}
+
+/* ═══ GPS ═══ */
+function haversine(lat1,lon1,lat2,lon2){
+  const R=6371,dLat=(lat2-lat1)*Math.PI/180,dLon=(lon2-lon1)*Math.PI/180;
+  const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function startGPS(){
+  if(!S.paid){showToast('⚠ Pay ₹1,999 to unlock walk earning');return;}
+  if(!navigator.geolocation){showToast('⚠ GPS not supported');return;}
+  const remaining=S.kmCap-S.totalKm;
+  if(remaining<=0){
+    showToast('⚠ KM cap reached! Refer a friend to get 300 more KM.');return;
+  }
+  GPS.running=true;GPS.paused=false;GPS.sessionKm=0;GPS.pendingKm=0;GPS.lastPos=null;
+  setGPSUI('on');
+  showToast('📍 GPS started — walk to earn ₹1/KM');
+  GPS.watchId=navigator.geolocation.watchPosition(onGPSPos,onGPSErr,{enableHighAccuracy:true,maximumAge:3000,timeout:15000});
+}
+
+function onGPSPos(pos){
+  if(!GPS.running||GPS.paused)return;
+  const{latitude:lat,longitude:lon,speed,accuracy}=pos.coords;
+  if(accuracy>30)return;
+  const kph=speed!=null?speed*3.6:0;
+  setT('gpsSpd',kph.toFixed(1));
+  // Walk speed: 0.5–6.5 km/h (anti-cheat)
+  if(speed!==null&&(speed<0.14||speed>1.81)){if(speed>1.81)GPS.lastPos=null;return;}
+  if(GPS.lastPos){
+    const dist=haversine(GPS.lastPos.lat,GPS.lastPos.lon,lat,lon);
+    if(dist>0.002&&dist<0.15){
+      GPS.sessionKm+=dist; GPS.pendingKm+=dist;
+      updateGPSDisplay();
+      if(GPS.pendingKm>=0.05){saveGPSChunk(GPS.pendingKm);GPS.pendingKm=0;}
+    }
+  }
+  GPS.lastPos={lat,lon};
+}
+
+function onGPSErr(err){
+  const msgs={1:'Location permission denied. Enable GPS.',2:'GPS unavailable. Go outdoors.',3:'GPS timeout.'};
+  showToast('⚠ '+(msgs[err.code]||'GPS error'));
+  stopGPS();
+}
+
+function pauseGPS(){
+  GPS.paused=!GPS.paused;
+  const dot=el('gpsDot');
+  dot.className='gps-dot '+(GPS.paused?'gps-dot-pause':'gps-dot-on');
+  setT('gpsTxt',GPS.paused?'Walk paused — tap Resume':'Tracking your walk…');
+  el('gpsPauseBtn').textContent=GPS.paused?'▶ Resume':'⏸ Pause';
+  showToast(GPS.paused?'⏸ Paused':'▶ Resumed');
+}
+
+async function stopGPS(){
+  if(GPS.watchId!==null){navigator.geolocation.clearWatch(GPS.watchId);GPS.watchId=null;}
+  GPS.running=false;GPS.paused=false;
+  if(GPS.pendingKm>0.001){await saveGPSChunk(GPS.pendingKm);GPS.pendingKm=0;}
+  setGPSUI('off');
+  const earned=Math.floor(GPS.sessionKm*CFG.kmRate);
+  showToast(`✅ ${fmtKm(GPS.sessionKm)} KM · ₹${earned} earned`);
+  GPS.sessionKm=0;GPS.lastPos=null;
+}
+
+async function saveGPSChunk(km){
+  if(!CU||km<0.001)return;
+  try{
+    const ref=db.collection('users').doc(CU.uid);
+    const snap=await ref.get();
+    if(!snap.exists)return;
+    const d=snap.data();
+    const remaining=(d.kmCap||0)-(d.totalKm||0);
+    if(remaining<=0){stopGPS();showToast('⚠ KM cap reached! Refer a friend for more.');return;}
+    const allowed=Math.min(km,remaining);
+    const earn=parseFloat((allowed*CFG.kmRate).toFixed(2));
+    await ref.update({
+      totalKm:firebase.firestore.FieldValue.increment(allowed),
+      wallet:firebase.firestore.FieldValue.increment(earn),
+      balance:firebase.firestore.FieldValue.increment(earn),
+    });
+    await db.collection('km_logs').add({uid:CU.uid,km:allowed,earned:earn,date:today(),ts:firebase.firestore.FieldValue.serverTimestamp()});
+  }catch(e){console.error('saveGPSChunk:',e);}
+}
+
+function updateGPSDisplay(){
+  setT('gpsKm',  fmtKm(GPS.sessionKm));
+  setT('gpsEarn',`₹${Math.floor(GPS.sessionKm*CFG.kmRate)}`);
+  const pct=S.kmCap>0?Math.min(100,((S.totalKm+GPS.sessionKm)/S.kmCap)*100):0;
+  el('gpsBarFill').style.width=pct+'%';
+}
+
+function setGPSUI(state){
+  const dot=el('gpsDot');
+  const txt=el('gpsTxt');
+  const sBtn=el('gpsStartBtn');
+  const pBtn=el('gpsPauseBtn');
+  const xBtn=el('gpsStopBtn');
+  if(state==='on'){
+    dot.className='gps-dot gps-dot-on';
+    setT('gpsTxt','Tracking your walk…');
+    sBtn.classList.add('hidden'); pBtn.classList.remove('hidden'); xBtn.classList.remove('hidden');
+  } else {
+    dot.className='gps-dot gps-dot-off';
+    setT('gpsTxt','Tap Start to begin tracking');
+    sBtn.classList.remove('hidden'); pBtn.classList.add('hidden'); xBtn.classList.add('hidden');
+  }
+}
+
+/* ═══ PAYMENT ═══ */
+function openUPI(app){
+  const amt=CFG.price, id=CFG.upi, name='Health+is+Wealth', note='Walk+Income+Unlock';
+  const uri=`upi://pay?pa=${id}&pn=${name}&am=${amt}&cu=INR&tn=${note}`;
+  const pkgs={gpay:'com.google.android.apps.nbu.paisa.user',phonepe:'com.phonepe.app',bhim:'in.org.npci.upiapp'};
+  const go=href=>{const a=document.createElement('a');a.href=href;a.click();};
+  if(pkgs[app]){
+    go(`intent://pay?pa=${id}&pn=${name}&am=${amt}&cu=INR&tn=${note}#Intent;scheme=upi;package=${pkgs[app]};end`);
+    setTimeout(()=>go(uri), 900);
+  } else {
+    go(uri);
+    setTimeout(()=>navigator.clipboard?.writeText(id).then(()=>showToast('📋 UPI ID copied: '+id)).catch(()=>{}), 900);
+  }
+}
+function copyUPI(){navigator.clipboard?.writeText(CFG.upi).then(()=>showToast('📋 UPI ID copied: '+CFG.upi)).catch(()=>showToast('UPI: '+CFG.upi));}
+
+async function submitPayment(){
+  const txn=san(el('txnId').value).trim();
+  if(!txn||txn.length<6){showToast('⚠ Enter valid Transaction / UTR ID');return;}
+  if(!CU){showToast('⚠ Please sign in');return;}
+  if(S.paid){showToast('✅ Already unlocked!');return;}
+  try{
+    await db.collection('payments').add({
+      userId:CU.uid,userName:CU.displayName||'',userEmail:CU.email||'',
+      txnId:txn,amount:CFG.price,status:'pending',upiId:CFG.upi,
+      submittedAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await db.collection('users').doc(CU.uid).update({payStatus:'pending'});
+    el('txnId').value='';
+    openModal('🎉','Payment Submitted!',`Transaction ID: ${txn}\n\nAdmin will verify within 24 hours. GPS Walk Earn + Referral activate after approval.`);
+  }catch(e){showToast('⚠ Submission failed. Check connection.');}
+}
+
+/* ═══ WITHDRAW ═══ */
+async function requestWithdraw(){
+  if(!CU)return;
+  if(!S.paid){showToast('⚠ Pay ₹1,999 first to access withdrawals');return;}
+  const amt=parseFloat(el('wdAmt').value)||0;
+  const upi=san(el('wdUPI').value).trim();
+  if(amt<50){showToast('⚠ Minimum withdrawal ₹50');return;}
+  if(!upi||!upi.includes('@')){showToast('⚠ Enter valid UPI ID');return;}
+  if(amt>S.wallet){showToast(`⚠ Insufficient balance. Available: ₹${fmtN(S.wallet)}`);return;}
+  try{
+    await db.collection('withdrawals').add({uid:CU.uid,name:CU.displayName||'',email:CU.email||'',amount:amt,upiId:upi,status:'pending',time:firebase.firestore.FieldValue.serverTimestamp()});
+    await db.collection('users').doc(CU.uid).update({wallet:firebase.firestore.FieldValue.increment(-amt),balance:firebase.firestore.FieldValue.increment(-amt)});
+    el('wdAmt').value='';el('wdUPI').value='';
+    showToast(`✅ Withdrawal ₹${fmtN(amt)} requested`);
+    loadTxns();
+  }catch(e){showToast('⚠ Withdrawal failed');}
+}
+
+/* ═══ REFERRALS ═══ */
+async function loadReferrals(uid){
+  if(!uid||!S.paid)return;
+  // Load my referrals
+  try{
+    const snap=await db.collection('referrals').where('referrerId','==',uid).orderBy('createdAt','desc').limit(20).get();
+    const card=el('myRefsCard');
+    if(!card)return;
+    if(snap.empty){card.innerHTML='<div class="empty-state"><div class="empty-state-icon">👥</div><div class="empty-state-text">No referrals yet. Share your code to earn ₹300 + 300 KM per friend!</div></div>';return;}
+    card.innerHTML=snap.docs.map(d=>{
+      const r=d.data();
+      const badge=r.status==='paid'?'<span class="badge badge-green">₹300 Paid</span>':'<span class="badge badge-amber">Pending Payment</span>';
+      const dt=r.createdAt?.toDate()?.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})||'—';
+      return `<div class="ref-item">
+        <div class="ref-avatar">${esc(r.referredName||'U').charAt(0).toUpperCase()}</div>
+        <div style="flex:1"><div class="ref-name">${esc(r.referredName||'User')}</div><div class="ref-date">${dt}</div></div>
+        ${badge}
+      </div>`;
+    }).join('');
+  }catch(e){console.error('loadReferrals:',e);}
+  // Load leaderboard
+  loadLeaderboard();
+}
+
+async function loadLeaderboard(){
+  const card=el('leaderboardCard'); if(!card)return;
+  try{
+    // Use a simple query without composite index requirement
+    const snap=await db.collection('users').where('paid','==',true).get();
+    if(snap.empty){card.innerHTML='<div class="empty-state"><div class="empty-state-icon">🏆</div><div class="empty-state-text">Be the first paid referrer!</div></div>';return;}
+    // Sort client-side to avoid needing a composite index
+    const users=snap.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.refCount>0).sort((a,b)=>(b.refCount||0)-(a.refCount||0)).slice(0,10);
+    if(users.length===0){card.innerHTML='<div class="empty-state"><div class="empty-state-icon">🏆</div><div class="empty-state-text">No referrers yet. Be the first!</div></div>';return;}
+    const prizes=['🚗 CAR','🏅 10 Grams Gold','🏍️ Bike'];
+    const rankClass=['lrb-1','lrb-2','lrb-3'];
+    const rankIco=['🥇','🥈','🥉'];
+    card.innerHTML=users.map((u,i)=>`
+      <div class="leader-item">
+        <div class="leader-rank-badge ${i<3?rankClass[i]:'lrb-n'}">${i<3?rankIco[i]:i+1}</div>
+        <div class="leader-info">
+          <div class="leader-name">${esc(u.name||'User')}</div>
+          <div class="leader-refs">${u.refCount||0} paid referral${(u.refCount||0)!==1?'s':''}</div>
+        </div>
+        <div class="leader-prize">${i<3?prizes[i]:'Top '+(i+1)}</div>
+      </div>`).join('');
+  }catch(e){
+    console.error('loadLeaderboard:',e);
+    card.innerHTML='<div class="empty-state"><div class="empty-state-icon">🏆</div><div class="empty-state-text">Leaderboard loading…</div></div>';
+  }
+}
+
+async function loadTxns(){
+  const card=el('txnCard'); if(!card||!CU)return;
+  try{
+    const[p,w]=await Promise.all([
+      db.collection('payments').where('userId','==',CU.uid).orderBy('submittedAt','desc').limit(8).get().catch(()=>({docs:[]})),
+      db.collection('withdrawals').where('uid','==',CU.uid).orderBy('time','desc').limit(8).get().catch(()=>({docs:[]}))
+    ]);
+    const items=[];
+    p.docs.forEach(d=>{const t=d.data();items.push({type:'pay',desc:'Account Unlock',amt:t.amount||CFG.price,status:t.status,date:t.submittedAt?.toDate()});});
+    w.docs.forEach(d=>{const t=d.data();items.push({type:'wd',desc:`Withdrawal → ${t.upiId||'UPI'}`,amt:t.amount||0,status:t.status,date:t.time?.toDate()});});
+    if(!items.length){card.innerHTML='<div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-text">No transactions yet</div></div>';return;}
+    items.sort((a,b)=>(b.date||0)-(a.date||0));
+    card.innerHTML=items.map(t=>{
+      const isOut=t.type==='wd';
+      const sc=t.status==='approved'||t.status==='paid'?'txn-status-ok':t.status==='rejected'?'txn-status-rej':'txn-status-pend';
+      const icoClass=t.status==='pending'?'txn-icon-pend':isOut?'txn-icon-out':'txn-icon-in';
+      return `<div class="txn">
+        <div class="txn-icon ${icoClass}">${isOut?'💸':'💰'}</div>
+        <div class="txn-info"><div class="txn-title">${esc(t.desc)}</div><div class="txn-status ${sc}">${t.status}</div></div>
+        <span class="${isOut?'txn-amt-out':'txn-amt-in'}">${isOut?'-':''}₹${fmtN(t.amt)}</span>
+      </div>`;
+    }).join('');
+  }catch(e){console.error('loadTxns:',e);}
+}
+
+function copyRef(){navigator.clipboard?.writeText(`healthiswealth.app/ref/${S.refCode}`).then(()=>showToast('📋 Referral link copied!')).catch(()=>showToast('Code: '+S.refCode));}
+function shareWA(){window.open(`https://wa.me/?text=I%20earn%20%E2%82%B91%2FKM%20walking!%20%F0%9F%8F%83%20Join%20Health%20is%20Wealth%20%E2%80%94%20pay%20%E2%82%B91%2C999%20once%20%26%20earn%20forever.%20Use%20code:%20${S.refCode}%20%E2%86%92%20https://healthiswealth.app/ref/${S.refCode}`);}
+function shareTG(){window.open(`https://t.me/share/url?url=https://healthiswealth.app/ref/${S.refCode}&text=Join%20Health%20is%20Wealth!%20Walk%20%26%20earn%20%E2%82%B91%2FKM.%20Code:${S.refCode}`);}
+
+/* ═══ PROFILE ═══ */
+async function saveProfile(){
+  if(!CU)return;
+  const p={age:parseInt(el('profAge').value)||null,gender:el('profGender').value||'',weight:parseFloat(el('profWeight').value)||null,height:parseFloat(el('profHeight').value)||null};
+  try{await db.collection('users').doc(CU.uid).update({profile:p});S.profile=p;showToast('✅ Profile saved!');}
+  catch(e){showToast('⚠ Save failed');}
+}
+
+/* ═══ WELLNESS ═══ */
+const ROUTINE=[
+  {t:'6:00',i:'🌅',txt:'Wake up & 5-min stretch'},
+  {t:'6:15',i:'💧',txt:'Drink 2 glasses of water'},
+  {t:'6:30',i:'🏃',txt:'Morning GPS Walk — earn ₹1/KM'},
+  {t:'7:30',i:'🥗',txt:'Healthy breakfast'},
+  {t:'9:00',i:'🧘',txt:'5-min meditation'},
+  {t:'13:00',i:'🥘',txt:'Nutritious lunch'},
+  {t:'15:00',i:'💧',txt:'Water break + light stretch'},
+  {t:'18:00',i:'🚶',txt:'Evening GPS Walk — earn more ₹'},
+  {t:'20:00',i:'🍽',txt:'Light dinner'},
+  {t:'22:00',i:'😴',txt:'Wind down — aim for 8 hrs sleep'},
+];
+function renderRoutine(){
+  const h=new Date().getHours();
+  el('routineCard').innerHTML=ROUTINE.map(r=>{
+    const rh=parseInt(r.t);
+    const cls=rh===h?'ri-now':rh<h?'ri-done':'';
+    return `<div class="routine-item ${cls}"><span class="ri-time">${r.t}</span><span class="ri-icon">${r.i}</span><span class="ri-text">${r.txt}</span></div>`;
+  }).join('');
+}
+
+const FA=[
+  {ico:'🩸',bg:'#fde8e8',title:'Cuts & Wounds',body:'Clean with water. Apply firm pressure. Cover with bandage. Seek help for deep wounds.'},
+  {ico:'🔥',bg:'#fff3e0',title:'Burns',body:'Cool under running water 10–20 min. Never use ice or butter. Cover loosely with clean cloth.'},
+  {ico:'🫁',bg:'#e3f2fd',title:'Choking',body:'5 back blows between shoulder blades, then 5 abdominal thrusts. Repeat. Call 112 if unconscious.'},
+  {ico:'❤️',bg:'#fce4ec',title:'Heart Attack Signs',body:'Chest pain, arm pain, breathlessness, sweating. Call 112 immediately. Give aspirin if not allergic.'},
+  {ico:'🧠',bg:'#e8f5e9',title:'Stroke — FAST',body:'Face droop, Arm weak, Speech unclear → Call 112 IMMEDIATELY. Every second matters.'},
+  {ico:'💊',bg:'#f3e5f5',title:'Poisoning',body:'Call 112 or Poison Control. Do NOT induce vomiting unless told. Keep packaging for reference.'},
+];
+function renderFirstAid(){
+  el('firstAidList').innerHTML=FA.map((f,i)=>`
+    <div class="fa-card">
+      <div class="fa-header" onclick="toggleFA(${i})">
+        <div class="fa-icon" style="background:${f.bg}">${f.ico}</div>
+        <span class="fa-title">${f.title}</span>
+        <span class="fa-arrow" id="faa-${i}">▼</span>
+      </div>
+      <div class="fa-body" id="fab-${i}">${f.body}</div>
+    </div>`).join('');
+}
+function toggleFA(i){el(`fab-${i}`).classList.toggle('open');el(`faa-${i}`).classList.toggle('open');}
+function triggerSOS(){if(confirm('🆘 Call Emergency 112?'))location.href='tel:112';}
+
+// Meditation
+let MED={secs:300,running:false,iv:null};
+function setMedTime(m){if(MED.running)return;MED.secs=m*60;setT('medDisplay',ftm(MED.secs));}
+function ftm(s){return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
+function toggleMed(){
+  if(MED.running){clearInterval(MED.iv);MED.running=false;setT('medBtn','▶ Start');el('medRing').classList.remove('active');}
+  else{MED.running=true;setT('medBtn','⏹ Stop');el('medRing').classList.add('active');
+    MED.iv=setInterval(()=>{MED.secs--;setT('medDisplay',ftm(MED.secs));if(MED.secs<=0){clearInterval(MED.iv);MED.running=false;setT('medBtn','▶ Start');el('medRing').classList.remove('active');showToast('🧘 Meditation complete!');}},1000);}
+}
+
+// Breathing
+let BR={running:false,timer:null,idx:0};
+const BPAT=[{p:'Breathe In',d:4000,c:'breath-inhale'},{p:'Hold',d:7000,c:'breath-hold'},{p:'Breathe Out',d:8000,c:'breath-exhale'}];
+function toggleBreath(){
+  if(BR.running){clearTimeout(BR.timer);BR.running=false;setT('breathBtn','▶ Start');el('breathOrb').className='breath-orb';el('breathOrb').textContent='Tap Start';setT('breathLbl','4-7-8 Breathing Technique');}
+  else{BR.running=true;BR.idx=0;setT('breathBtn','⏹ Stop');runBreath();}
+}
+function runBreath(){
+  if(!BR.running)return;
+  const p=BPAT[BR.idx%BPAT.length];
+  el('breathOrb').className='breath-orb '+p.c;
+  el('breathOrb').textContent=p.p;
+  setT('breathLbl',`${p.p} — ${p.d/1000}s`);
+  BR.idx++;
+  BR.timer=setTimeout(runBreath,p.d);
+}
+
+// Posture
+let PT=null;
+function startPostureTimer(){
+  let s=1800; const e=el('postureTimer');e.style.display='block';
+  if(PT)clearInterval(PT);
+  PT=setInterval(()=>{s--;e.textContent='🪑 '+ftm(s);if(s<=0){clearInterval(PT);e.style.display='none';showToast('🪑 Stand up & stretch now!');}},1000);
+  showToast('🪑 30-min posture reminder set!');
+}
+
+/* ═══ NAVIGATION ═══ */
+function goPage(page){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('on'));
+  const pg=el(`pg${page[0].toUpperCase()+page.slice(1)}`);
+  const bn=el(`bn-${page}`);
+  if(pg)pg.classList.add('on');
+  if(bn)bn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='earn'){loadLeaderboard();if(CU)loadReferrals(CU.uid);}
+  if(page==='wallet')loadTxns();
+}
+
+/* ═══ THEME ═══ */
+function toggleTheme(){
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+  const icon=document.querySelector('.topbar-icon');
+  if(icon)icon.textContent=dark?'🌙':'☀️';
+  try{localStorage.setItem('_theme',dark?'light':'dark');}catch(e){}
+}
+try{const t=localStorage.getItem('_theme');if(t){document.documentElement.setAttribute('data-theme',t);if(t==='dark'){const i=document.querySelector('.topbar-icon');if(i)i.textContent='☀️';}}}catch(e){}
+
+/* ═══ MODAL / TOAST ═══ */
+function openModal(ico,title,msg){setT('modalIcon',ico);setT('modalTitle',title);el('modalMsg').textContent=msg;el('modalOverlay').classList.add('on');}
+function closeModal(){el('modalOverlay').classList.remove('on');}
+let _toastTimer=null;
+function showToast(msg){const t=el('toast');t.textContent=msg;t.classList.add('on');clearTimeout(_toastTimer);_toastTimer=setTimeout(()=>t.classList.remove('on'),2800);}
+
+/* ═══════════════════════════════════
+   ADMIN
+   ═══════════════════════════════════ */
+function showAuth(){showAuthScreen();}
+
+async function adminLogin(){
+  const email=(el('admEmail').value||'').trim().toLowerCase();
+  const pass=el('admPass').value||'';
+  const err=el('admErr'); err.textContent='';
+  if(!email||!pass){err.textContent='Enter email and password.';return;}
+  try{
+    const cred=await auth.signInWithEmailAndPassword(email,pass);
+    setT('admBadge',cred.user.email.split('@')[0]);
+    el('admLoginScreen').style.display='none';
+    el('admDash').style.display='block';
+    loadAdmStats(); loadAdmWD();
+  }catch(e){err.textContent=fmtErr(e.code);}
+}
+
+function adminLogout(){
+  if(unsubAdmWD){unsubAdmWD();unsubAdmWD=null;}
+  if(unsubAdmPay){unsubAdmPay();unsubAdmPay=null;}
+  auth.signOut().catch(()=>{});
+  el('admLoginScreen').style.display='flex';
+  el('admDash').style.display='none';
+  history.replaceState(null,'',location.pathname);
+  showAuth();
+}
+
+function admTab(btn,tabId){
+  document.querySelectorAll('.adm-tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  ['aDash','aWD','aPay','aUsers','aLeader'].forEach(id=>{const e=el(id);if(e)e.style.display=id===tabId?'block':'none';});
+  if(tabId==='aWD')loadAdmWD();
+  else if(tabId==='aPay')loadAdmPay();
+  else if(tabId==='aUsers')loadAdmUsers();
+  else if(tabId==='aLeader')loadAdmLeader();
+  else loadAdmStats();
+}
+
+async function loadAdmStats(){
+  try{
+    // Use separate simple queries — no composite index needed
+    const[allUsers,pendWD,pendPay]=await Promise.all([
+      db.collection('users').get().catch(()=>({size:0,docs:[]})),
+      db.collection('withdrawals').where('status','==','pending').get().catch(()=>({size:0})),
+      db.collection('payments').where('status','==','pending').get().catch(()=>({size:0}))
+    ]);
+    let paid=0,km=0,bal=0;
+    (allUsers.docs||[]).forEach(d=>{const u=d.data();if(u.paid)paid++;km+=u.totalKm||0;bal+=u.wallet||u.balance||0;});
+    setT('kpiUsers',allUsers.size||0);
+    setT('kpiPaid',paid);
+    setT('kpiPendWD',pendWD.size||0);
+    setT('kpiPendPay',pendPay.size||0);
+    setT('kpiKm',fmtKm(km)+' km');
+    setT('kpiBal','₹'+fmtN(bal));
+  }catch(e){console.error('admStats:',e);}
+}
+
+function loadAdmWD(){
+  if(unsubAdmWD)unsubAdmWD();
+  unsubAdmWD=db.collection('withdrawals').orderBy('time','desc').limit(100)
+    .onSnapshot(snap=>{
+      const tb=el('wdBody');
+      if(!snap||snap.empty){tb.innerHTML='<tr class="adm-empty-row"><td colspan="6">No withdrawal requests yet.</td></tr>';return;}
+      tb.innerHTML=snap.docs.map(doc=>{
+        const d=doc.data();
+        const dt=d.time?.toDate()?.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'})||'—';
+        const pc=d.status==='approved'?'badge-green':d.status==='rejected'?'badge-red':'badge-amber';
+        const btns=d.status==='pending'
+          ?`<div class="adm-action-row"><button class="adm-btn-approve" onclick="aApproveWD('${doc.id}')">✅ Approve</button><button class="adm-btn-reject" onclick="aRejectWD('${doc.id}','${d.uid}',${d.amount})">❌ Reject</button></div>`
+          :`<span class="badge ${pc}">${d.status}</span>`;
+        return `<tr><td><strong>${esc(d.name||'—')}</strong><br><small style="color:#8a9e90">${esc(d.email||'')}</small></td><td><strong style="color:#1a6632">₹${fmtN(d.amount)}</strong></td><td style="font-size:.76rem">${esc(d.upiId||'—')}</td><td><span class="badge ${pc}">${d.status}</span></td><td style="font-size:.74rem">${dt}</td><td>${btns}</td></tr>`;
+      }).join('');
+    },err=>console.error('admWD:',err));
+}
+
+async function aApproveWD(id){
+  if(!confirm('Mark withdrawal as approved (paid)?'))return;
+  await db.collection('withdrawals').doc(id).update({status:'approved',approvedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  showToast('✅ Withdrawal approved!');
+}
+async function aRejectWD(id,uid,amt){
+  if(!confirm(`Reject & refund ₹${fmtN(amt)}?`))return;
+  await Promise.all([
+    db.collection('users').doc(uid).update({wallet:firebase.firestore.FieldValue.increment(+amt),balance:firebase.firestore.FieldValue.increment(+amt)}),
+    db.collection('withdrawals').doc(id).update({status:'rejected',rejectedAt:firebase.firestore.FieldValue.serverTimestamp()})
+  ]);
+  showToast(`❌ Rejected. ₹${fmtN(amt)} refunded.`);
+}
+
+function loadAdmPay(){
+  if(unsubAdmPay)unsubAdmPay();
+  unsubAdmPay=db.collection('payments').orderBy('submittedAt','desc').limit(100)
+    .onSnapshot(snap=>{
+      const tb=el('payBody');
+      if(!snap||snap.empty){tb.innerHTML='<tr class="adm-empty-row"><td colspan="6">No payments yet.</td></tr>';return;}
+      tb.innerHTML=snap.docs.map(doc=>{
+        const d=doc.data();
+        const dt=d.submittedAt?.toDate()?.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'})||'—';
+        const pc=d.status==='approved'?'badge-green':d.status==='rejected'?'badge-red':'badge-amber';
+        const btns=d.status==='pending'
+          ?`<div class="adm-action-row"><button class="adm-btn-approve" onclick="aApprovePay('${doc.id}','${d.userId}')">✅ Approve</button><button class="adm-btn-reject" onclick="aRejectPay('${doc.id}')">❌ Reject</button></div>`
+          :`<span class="badge ${pc}">${d.status}</span>`;
+        return `<tr><td style="font-size:.8rem"><strong>${esc(d.userName||'')}</strong><br><small style="color:#8a9e90">${esc(d.userEmail||'')}</small></td><td><strong style="color:#1a6632">₹${fmtN(d.amount)}</strong></td><td style="font-size:.74rem;font-family:monospace">${esc(d.txnId||'—')}</td><td><span class="badge ${pc}">${d.status}</span></td><td style="font-size:.74rem">${dt}</td><td>${btns}</td></tr>`;
+      }).join('');
+    },err=>console.error('admPay:',err));
+}
+
+async function aApprovePay(id,userId){
+  if(!confirm('Approve payment? This will:\n✅ Unlock GPS Walk Earn + Referrals for user\n✅ Credit ₹300 + 300 KM cap to referrer (if any)\n✅ Set user KM cap to 300'))return;
+  try{
+    const batch=db.batch();
+    // 1. Update payment
+    batch.update(db.collection('payments').doc(id),{status:'approved',approvedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    // 2. Activate user — give base 300 KM cap
+    batch.update(db.collection('users').doc(userId),{paid:true,payStatus:'approved',kmCap:firebase.firestore.FieldValue.increment(CFG.kmBase)});
+    await batch.commit();
+
+    // 3. Credit referrer ₹300 + 300 KM cap (if this user was referred)
+    const uSnap=await db.collection('users').doc(userId).get();
+    if(uSnap.exists){
+      const ud=uSnap.data();
+      if(ud.referredBy){
+        // Find referrer by refCode
+        const rSnap=await db.collection('users').where('refCode','==',ud.referredBy).limit(1).get();
+        if(!rSnap.empty){
+          const rid=rSnap.docs[0].id;
+          await db.collection('users').doc(rid).update({
+            wallet:  firebase.firestore.FieldValue.increment(CFG.refBonus),
+            balance: firebase.firestore.FieldValue.increment(CFG.refBonus),
+            kmCap:   firebase.firestore.FieldValue.increment(CFG.kmPerRef),
+            refCount:firebase.firestore.FieldValue.increment(1),
+          });
+          // Mark referral as paid
+          const refSnap=await db.collection('referrals').where('referredId','==',userId).limit(1).get();
+          if(!refSnap.empty){
+            await db.collection('referrals').doc(refSnap.docs[0].id).update({status:'paid',paidAt:firebase.firestore.FieldValue.serverTimestamp()});
+          }
+        }
+      }
+    }
+    showToast('✅ Approved! User unlocked. Referrer credited ₹300 + 300 KM.');
+  }catch(e){console.error('aApprovePay:',e);showToast('⚠ Error: '+e.message);}
+}
+
+async function aRejectPay(id){
+  if(!confirm('Reject this payment?'))return;
+  await db.collection('payments').doc(id).update({status:'rejected',rejectedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  await db.collection('users').doc(
+    (await db.collection('payments').doc(id).get()).data()?.userId||'x'
+  ).update({payStatus:'none'}).catch(()=>{});
+  showToast('❌ Payment rejected.');
+}
+
+// Admin Users — simple query, sort client-side (fixes permissions issue)
+async function loadAdmUsers(){
+  const tb=el('usersBody');
+  tb.innerHTML='<tr class="adm-empty-row"><td colspan="8">Loading…</td></tr>';
+  try{
+    // Simple collection read — no orderBy to avoid index requirement
+    const snap=await db.collection('users').limit(200).get();
+    if(snap.empty){tb.innerHTML='<tr class="adm-empty-row"><td colspan="8">No users yet.</td></tr>';return;}
+    // Sort by joinedAt client-side
+    const users=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{
+      const ta=a.joinedAt?.toDate?.()?.getTime()||0;
+      const tb2=b.joinedAt?.toDate?.()?.getTime()||0;
+      return tb2-ta;
+    });
+    tb.innerHTML=users.map(u=>{
+      const joined=u.joinedAt?.toDate?.()?.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'})||'—';
+      const paid=u.paid?'<span class="badge badge-green">✅ Paid</span>':'<span class="badge badge-amber">🔒 Unpaid</span>';
+      return `<tr>
+        <td><strong>${esc(u.name||'—')}</strong></td>
+        <td style="font-size:.76rem">${esc(u.email||'—')}</td>
+        <td style="font-family:monospace;font-size:.8rem;font-weight:700;color:#0a1812">${esc(u.refCode||'—')}</td>
+        <td><strong style="color:#1a6632">₹${fmtN(u.wallet||u.balance)}</strong></td>
+        <td>${u.kmCap||0} km</td>
+        <td>${fmtKm(u.totalKm)} km</td>
+        <td>${u.refCount||0}</td>
+        <td>${paid}</td>
+      </tr>`;
+    }).join('');
+  }catch(e){
+    console.error('admUsers:',e);
+    tb.innerHTML=`<tr class="adm-empty-row"><td colspan="8" style="color:#b02020">Error loading users. Check Firestore security rules.</td></tr>`;
+  }
+}
+
+// Admin Leaderboard — simple query, sort client-side (fixes permissions issue)
+async function loadAdmLeader(){
+  const tb=el('leaderBody');
+  tb.innerHTML='<tr class="adm-empty-row"><td colspan="5">Loading…</td></tr>';
+  try{
+    const snap=await db.collection('users').get();
+    if(snap.empty){tb.innerHTML='<tr class="adm-empty-row"><td colspan="5">No users yet.</td></tr>';return;}
+    const users=snap.docs.map(d=>({id:d.id,...d.data()}))
+      .filter(u=>(u.refCount||0)>0)
+      .sort((a,b)=>(b.refCount||0)-(a.refCount||0))
+      .slice(0,20);
+    if(!users.length){tb.innerHTML='<tr class="adm-empty-row"><td colspan="5">No referrers yet.</td></tr>';return;}
+    const prizes=['🚗 CAR','🏅 10 Grams Gold','🏍️ Bike'];
+    const colors=['#b8960a','#888','#b46030'];
+    const medals=['🥇','🥈','🥉'];
+    tb.innerHTML=users.map((u,i)=>`<tr>
+      <td><strong style="color:${i<3?colors[i]:'#6a5838'}">${i<3?medals[i]:'#'+(i+1)}</strong></td>
+      <td><strong>${esc(u.name||'—')}</strong></td>
+      <td style="font-size:.76rem;color:#587060">${esc(u.email||'—')}</td>
+      <td><strong style="color:#1a6632;font-size:1.05rem">${u.refCount||0}</strong></td>
+      <td>${i<3?prizes[i]:i<10?'🏅 Top 10':'—'}</td>
+    </tr>`).join('');
+  }catch(e){
+    console.error('admLeader:',e);
+    tb.innerHTML=`<tr class="adm-empty-row"><td colspan="5" style="color:#b02020">Error loading. Check Firestore security rules allow admin reads.</td></tr>`;
+  }
+}
+</script>
+</body>
+</html>
